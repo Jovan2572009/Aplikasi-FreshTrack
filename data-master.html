@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Master - FreshTrack</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-wrapper">
+  <!-- SIDEBAR NAVIGASI -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-icon">FT</div>
+      <div>
+        <h2>FreshTrack</h2>
+        <span>Inventaris Buah & Sayur</span>
+      </div>
+    </div>
+
+    <ul class="sidebar-menu">
+      <li><a href="dashboard.html">Dashboard</a></li>
+
+      <li class="menu-section">Data Master</li>
+      <li><a href="data-master.html" class="active" onclick="switchTab('tab-kategori', event)">Kategori Produk</a></li>
+      <li><a href="#produk" onclick="switchTab('tab-produk', event)">Produk</a></li>
+      <li><a href="#supplier" onclick="switchTab('tab-supplier', event)">Supplier</a></li>
+      <li><a href="#pelanggan" onclick="switchTab('tab-pelanggan', event)">Pelanggan</a></li>
+      <li><a href="#pengguna" onclick="switchTab('tab-pengguna', event)">Pengguna (Admin)</a></li>
+
+      <li class="menu-section">Operasional Gudang</li>
+      <li><a href="operasional-gudang.html?tab=tab-pembelian">Transaksi Pembelian</a></li>
+      <li><a href="operasional-gudang.html?tab=tab-riwayat-beli">Riwayat Pembelian</a></li>
+      <li><a href="operasional-gudang.html?tab=tab-stok-batch">Daftar Stok Batch</a></li>
+      <li><a href="operasional-gudang.html?tab=tab-kedaluwarsa">Pemantauan Kedaluwarsa</a></li>
+      <li><a href="operasional-gudang.html?tab=tab-parcel">Perakitan Parcel</a></li>
+      <li><a href="operasional-gudang.html?tab=tab-diskon">Aturan Diskon</a></li>
+      <li><a href="operasional-gudang.html?tab=tab-pemusnahan">Pemusnahan Stok</a></li>
+
+      <li class="menu-section">Kasir & Transaksi</li>
+      <li><a href="kasir-penjualan.html?tab=tab-transaksi-jual">Transaksi Penjualan</a></li>
+      <li><a href="kasir-penjualan.html?tab=tab-riwayat-jual">Riwayat Penjualan</a></li>
+
+      <li class="menu-section">Laporan</li>
+      <li><a href="laporan.html?tab=tab-lap-stok">Laporan Stok & Kedaluwarsa</a></li>
+      <li><a href="laporan.html?tab=tab-lap-beli">Laporan Pembelian</a></li>
+      <li><a href="laporan.html?tab=tab-lap-jual">Laporan Penjualan</a></li>
+      <li><a href="laporan.html?tab=tab-lap-musnah">Laporan Pemusnahan</a></li>
+    </ul>
+  </aside>
+
+  <!-- KONTEN UTAMA -->
+  <div class="main-content">
+    <header class="topbar">
+      <div class="page-title">
+        <h1>Pengelolaan Data Master</h1>
+      </div>
+      <div class="user-profile">
+        <span class="role-badge">ROLE: ADMIN</span>
+        <span class="user-name">Budi Santoso</span>
+        <a href="login.html" class="btn-logout">Logout</a>
+      </div>
+    </header>
+
+    <main class="content-container">
+      
+      <!-- NAVIGASI TAB 5 TABEL MASTER -->
+      <div class="master-tabs">
+        <button class="tab-btn active" data-target="tab-kategori" onclick="switchTab('tab-kategori', event)">1. Kategori Produk</button>
+        <button class="tab-btn" data-target="tab-produk" onclick="switchTab('tab-produk', event)">2. Produk</button>
+        <button class="tab-btn" data-target="tab-supplier" onclick="switchTab('tab-supplier', event)">3. Supplier</button>
+        <button class="tab-btn" data-target="tab-pelanggan" onclick="switchTab('tab-pelanggan', event)">4. Pelanggan</button>
+        <button class="tab-btn" data-target="tab-pengguna" onclick="switchTab('tab-pengguna', event)">5. Pengguna</button>
+      </div>
+
+      <!-- =========================================================
+           TAB 1: KATEGORI PRODUK (Tabel: kategori_produk)
+           ========================================================= -->
+      <section id="tab-kategori" class="tab-content active">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Daftar Kategori Produk</h3>
+            <button class="btn btn-primary" onclick="openModal('modal-kategori')">+ Tambah Kategori</button>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 80px;">ID</th>
+                  <th>Nama Kategori</th>
+                  <th>Deskripsi</th>
+                  <th style="width: 160px;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1</td>
+                  <td><strong>BUAH</strong></td>
+                  <td>Aneka buah-buahan segar, buah kupas siap saji, dan bahan parcel buah</td>
+                  <td>
+                    <div class="action-group">
+                      <button class="btn btn-warning btn-sm" onclick="openModal('modal-kategori')">Ubah</button>
+                      <button class="btn btn-danger btn-sm">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td>2</td>
+                  <td><strong>SAYUR</strong></td>
+                  <td>Aneka sayuran hijau, umbi-umbian, dan sayur organik segar</td>
+                  <td>
+                    <div class="action-group">
+                      <button class="btn btn-warning btn-sm" onclick="openModal('modal-kategori')">Ubah</button>
+                      <button class="btn btn-danger btn-sm">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 2: PRODUK (Tabel: produk)
+           ========================================================= -->
+      <section id="tab-produk" class="tab-content">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Daftar Produk Buah & Sayur</h3>
+            <button class="btn btn-primary" onclick="openModal('modal-produk')">+ Tambah Produk</button>
+          </div>
+          <div class="table-toolbar">
+            <div class="search-box">
+              <input type="text" class="search-input" placeholder="Cari nama produk...">
+              <select class="filter-select">
+                <option value="">Semua Kategori</option>
+                <option value="BUAH">BUAH</option>
+                <option value="SAYUR">SAYUR</option>
+              </select>
+              <select class="filter-select">
+                <option value="">Semua Bentuk</option>
+                <option value="SEGAR">SEGAR</option>
+                <option value="KUPAS">KUPAS</option>
+                <option value="PARCEL">PARCEL</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama Produk</th>
+                  <th>Kategori</th>
+                  <th>Bentuk</th>
+                  <th>Satuan</th>
+                  <th>Harga Eceran</th>
+                  <th>Harga Grosir</th>
+                  <th>Min. Grosir</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Apel Fuji Premium</strong></td>
+                  <td>BUAH</td>
+                  <td><span class="badge badge-bentuk">SEGAR</span></td>
+                  <td>KG</td>
+                  <td>Rp 38.000</td>
+                  <td>Rp 34.000</td>
+                  <td>5.00 KG</td>
+                  <td>
+                    <div class="action-group">
+                      <button class="btn btn-warning btn-sm" onclick="openModal('modal-produk')">Ubah</button>
+                      <button class="btn btn-danger btn-sm">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Mangga Harum Manis Kupas</strong></td>
+                  <td>BUAH</td>
+                  <td><span class="badge badge-bentuk">KUPAS</span></td>
+                  <td>PACK</td>
+                  <td>Rp 18.000</td>
+                  <td>Rp 15.500</td>
+                  <td>10.00 PACK</td>
+                  <td>
+                    <div class="action-group">
+                      <button class="btn btn-warning btn-sm" onclick="openModal('modal-produk')">Ubah</button>
+                      <button class="btn btn-danger btn-sm">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Bayam Hijau Organik</strong></td>
+                  <td>SAYUR</td>
+                  <td><span class="badge badge-bentuk">SEGAR</span></td>
+                  <td>IKAT</td>
+                  <td>Rp 5.000</td>
+                  <td>Rp 4.000</td>
+                  <td>20.00 IKAT</td>
+                  <td>
+                    <div class="action-group">
+                      <button class="btn btn-warning btn-sm" onclick="openModal('modal-produk')">Ubah</button>
+                      <button class="btn btn-danger btn-sm">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Parcel Buah Segar Spesial</strong></td>
+                  <td>BUAH</td>
+                  <td><span class="badge badge-bentuk">PARCEL</span></td>
+                  <td>PACK</td>
+                  <td>Rp 165.000</td>
+                  <td>Rp 150.000</td>
+                  <td>3.00 PACK</td>
+                  <td>
+                    <div class="action-group">
+                      <button class="btn btn-warning btn-sm" onclick="openModal('modal-produk')">Ubah</button>
+                      <button class="btn btn-danger btn-sm">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 3: SUPPLIER (Tabel: supplier)
+           ========================================================= -->
+      <section id="tab-supplier" class="tab-content">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Daftar Supplier Pemasok</h3>
+            <button class="btn btn-primary" onclick="openModal('modal-supplier')">+ Tambah Supplier</button>
+          </div>
+          <div class="table-toolbar">
+            <input type="text" class="search-input" placeholder="Cari nama supplier atau nomor telepon...">
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama Supplier</th>
+                  <th>No. Telepon</th>
+                  <th>Alamat</th>
+                  <th style="width: 160px;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>CV. Agro Segar Lembang</strong></td>
+                  <td>0812-3456-7890</td>
+                  <td>Jl. Raya Lembang No. 45, Kab. Bandung Barat</td>
+                  <td>
+                    <div class="action-group">
+                      <button class="btn btn-warning btn-sm" onclick="openModal('modal-supplier')">Ubah</button>
+                      <button class="btn btn-danger btn-sm">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>UD. Kebun Buah Nusantara</strong></td>
+                  <td>0821-9876-5432</td>
+                  <td>Jl. Soekarno Hatta No. 112, Kota Bandung</td>
+                  <td>
+                    <div class="action-group">
+                      <button class="btn btn-warning btn-sm" onclick="openModal('modal-supplier')">Ubah</button>
+                      <button class="btn btn-danger btn-sm">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 4: PELANGGAN (Tabel: pelanggan)
+           ========================================================= -->
+      <section id="tab-pelanggan" class="tab-content">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Daftar Pelanggan Terdaftar</h3>
+            <button class="btn btn-primary" onclick="openModal('modal-pelanggan')">+ Tambah Pelanggan</button>
+          </div>
+          <div class="table-toolbar">
+            <input type="text" class="search-input" placeholder="Cari nama pelanggan atau nomor telepon...">
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama Pelanggan</th>
+                  <th>No. Telepon</th>
+                  <th>Alamat</th>
+                  <th style="width: 160px;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Restoran Sehat Alami</strong></td>
+                  <td>0813-2233-4455</td>
+                  <td>Jl. Sukajadi No. 88, Bandung</td>
+                  <td>
+                    <div class="action-group">
+                      <button class="btn btn-warning btn-sm" onclick="openModal('modal-pelanggan')">Ubah</button>
+                      <button class="btn btn-danger btn-sm">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Siti Aminah (Grosir Pasar)</strong></td>
+                  <td>0857-6677-8899</td>
+                  <td>Komp. Setrasari Indah Blok B-12</td>
+                  <td>
+                    <div class="action-group">
+                      <button class="btn btn-warning btn-sm" onclick="openModal('modal-pelanggan')">Ubah</button>
+                      <button class="btn btn-danger btn-sm">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 5: PENGGUNA (Tabel: pengguna - Khusus ADMIN)
+           ========================================================= -->
+      <section id="tab-pengguna" class="tab-content">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Manajemen Akun Pengguna (Khusus ADMIN)</h3>
+            <button class="btn btn-primary" onclick="openModal('modal-pengguna')">+ Tambah Pengguna</button>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nama Pengguna</th>
+                  <th>Username</th>
+                  <th>Role Hak Akses</th>
+                  <th style="width: 160px;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Budi Santoso</strong></td>
+                  <td>admin_budi</td>
+                  <td><span class="badge role-admin">ADMIN</span></td>
+                  <td>
+                    <div class="action-group">
+                      <button class="btn btn-warning btn-sm" onclick="openModal('modal-pengguna')">Ubah</button>
+                      <button class="btn btn-danger btn-sm">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Andi Wijaya</strong></td>
+                  <td>gudang_andi</td>
+                  <td><span class="badge role-gudang">GUDANG</span></td>
+                  <td>
+                    <div class="action-group">
+                      <button class="btn btn-warning btn-sm" onclick="openModal('modal-pengguna')">Ubah</button>
+                      <button class="btn btn-danger btn-sm">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Rina Marlina</strong></td>
+                  <td>kasir_rina</td>
+                  <td><span class="badge role-kasir">KASIR</span></td>
+                  <td>
+                    <div class="action-group">
+                      <button class="btn btn-warning btn-sm" onclick="openModal('modal-pengguna')">Ubah</button>
+                      <button class="btn btn-danger btn-sm">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL FORM INPUT DATA MASTER
+     ========================================================= -->
+
+<!-- 1. Modal Kategori Produk -->
+<div id="modal-kategori" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Form Kategori Produk</h3>
+      <button class="modal-close" onclick="closeModal('modal-kategori')">&times;</button>
+    </div>
+    <form>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Nama Kategori *</label>
+          <select class="form-control" name="nama_kategori" required>
+            <option value="BUAH">BUAH</option>
+            <option value="SAYUR">SAYUR</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Deskripsi</label>
+          <textarea class="form-control" name="deskripsi" rows="3" placeholder="Keterangan singkat kategori..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('modal-kategori')">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Kategori</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 2. Modal Produk -->
+<div id="modal-produk" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Form Data Produk</h3>
+      <button class="modal-close" onclick="closeModal('modal-produk')">&times;</button>
+    </div>
+    <form>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Nama Produk *</label>
+          <input type="text" class="form-control" name="nama_produk" placeholder="Contoh: Apel Fuji Premium" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Kategori *</label>
+            <select class="form-control" name="id_kategori" required>
+              <option value="1">BUAH</option>
+              <option value="2">SAYUR</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Bentuk Produk *</label>
+            <select class="form-control" name="bentuk_produk" required>
+              <option value="SEGAR">SEGAR</option>
+              <option value="KUPAS">KUPAS</option>
+              <option value="PARCEL">PARCEL</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Satuan Dasar *</label>
+            <select class="form-control" name="satuan_dasar" required>
+              <option value="KG">KG</option>
+              <option value="BUAH">BUAH</option>
+              <option value="IKAT">IKAT</option>
+              <option value="PACK">PACK</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Min. Qty Grosir *</label>
+            <input type="number" step="0.01" class="form-control" name="min_qty_grosir" placeholder="Contoh: 5" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Harga Eceran (Rp) *</label>
+            <input type="number" class="form-control" name="harga_eceran" placeholder="0" required>
+          </div>
+          <div class="form-group">
+            <label>Harga Grosir (Rp) *</label>
+            <input type="number" class="form-control" name="harga_grosir" placeholder="0" required>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('modal-produk')">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Produk</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 3. Modal Supplier -->
+<div id="modal-supplier" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Form Data Supplier</h3>
+      <button class="modal-close" onclick="closeModal('modal-supplier')">&times;</button>
+    </div>
+    <form>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Nama Supplier *</label>
+          <input type="text" class="form-control" name="nama_supplier" placeholder="Nama perusahaan / pemasok" required>
+        </div>
+        <div class="form-group">
+          <label>No. Telepon *</label>
+          <input type="text" class="form-control" name="no_telepon" placeholder="08xxxxxxxxxx" required>
+        </div>
+        <div class="form-group">
+          <label>Alamat *</label>
+          <textarea class="form-control" name="alamat" rows="3" placeholder="Alamat lengkap supplier" required></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('modal-supplier')">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Supplier</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 4. Modal Pelanggan -->
+<div id="modal-pelanggan" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Form Data Pelanggan</h3>
+      <button class="modal-close" onclick="closeModal('modal-pelanggan')">&times;</button>
+    </div>
+    <form>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Nama Pelanggan *</label>
+          <input type="text" class="form-control" name="nama_pelanggan" placeholder="Nama pelanggan / instansi" required>
+        </div>
+        <div class="form-group">
+          <label>No. Telepon</label>
+          <input type="text" class="form-control" name="no_telepon" placeholder="08xxxxxxxxxx">
+        </div>
+        <div class="form-group">
+          <label>Alamat</label>
+          <textarea class="form-control" name="alamat" rows="3" placeholder="Alamat pelanggan (opsional)"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('modal-pelanggan')">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Pelanggan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 5. Modal Pengguna -->
+<div id="modal-pengguna" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Form Akun Pengguna</h3>
+      <button class="modal-close" onclick="closeModal('modal-pengguna')">&times;</button>
+    </div>
+    <form>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Nama Lengkap Pengguna *</label>
+          <input type="text" class="form-control" name="nama_pengguna" placeholder="Nama lengkap" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Username Login *</label>
+            <input type="text" class="form-control" name="username" placeholder="Username unik" required>
+          </div>
+          <div class="form-group">
+            <label>Role Hak Akses *</label>
+            <select class="form-control" name="role" required>
+              <option value="ADMIN">ADMIN</option>
+              <option value="GUDANG">GUDANG</option>
+              <option value="KASIR">KASIR</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Password *</label>
+          <input type="password" class="form-control" name="password" placeholder="Masukkan password akun" required>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('modal-pengguna')">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Pengguna</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- SCRIPT SEDERHANA UNTUK PERPINDAHAN TAB & MODAL -->
+<script>
+  function switchTab(tabId, event) {
+    if (event) event.preventDefault();
+    
+    // Nonaktifkan semua tab & konten
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+    
+    // Aktifkan tab yang dipilih
+    const targetBtn = document.querySelector(`.tab-btn[data-target="${tabId}"]`);
+    if (targetBtn) targetBtn.classList.add('active');
+    document.getElementById(tabId).classList.add('active');
+  }
+
+  function openModal(modalId) {
+    document.getElementById(modalId).classList.add('show');
+  }
+
+  function closeModal(modalId) {
+    document.getElementById(modalId).classList.remove('show');
+  }
+
+  // Tutup modal jika klik di luar kotak form
+  window.onclick = function(event) {
+    if (event.target.classList.contains('modal-overlay')) {
+      event.target.classList.remove('show');
+    }
+  }
+</script>
+
+</body>
+</html>

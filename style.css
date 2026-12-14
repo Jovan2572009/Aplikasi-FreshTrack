@@ -1,0 +1,1136 @@
+/* =========================================
+   RESET & VARIABEL WARNA FRESHTRACK
+   ========================================= */
+:root {
+  --primary: #1b5e20;        /* Hijau Tua Segar */
+  --primary-light: #2e7d32;  /* Hijau Daun */
+  --primary-soft: #e8f5e9;   /* Hijau Latar Lembut */
+  --accent: #f57c00;         /* Oranye Buah (Peringatan) */
+  --danger: #c62828;         /* Merah (Kedaluwarsa/Bahaya) */
+  --danger-soft: #ffebee;
+  --warning-soft: #fff3e0;
+  --info: #0277bd;
+  --info-soft: #e1f5fe;
+  --bg-body: #f4f6f8;
+  --bg-card: #ffffff;
+  --text-dark: #1e293b;
+  --text-muted: #64748b;
+  --border-color: #e2e8f0;
+  --sidebar-width: 260px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg-body);
+  color: var(--text-dark);
+  line-height: 1.5;
+}
+
+/* =========================================
+   HALAMAN LOGIN (login.html)
+   ========================================= */
+.login-body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1b5e20 0%, #388e3c 100%);
+  padding: 20px;
+}
+
+.login-card {
+  background: var(--bg-card);
+  width: 100%;
+  max-width: 420px;
+  padding: 36px 32px;
+  border-radius: 14px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.2);
+}
+
+.login-brand {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.login-logo {
+  width: 56px;
+  height: 56px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 26px;
+  font-weight: 800;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+
+.login-brand h1 {
+  font-size: 24px;
+  color: var(--primary);
+  letter-spacing: -0.5px;
+}
+
+.login-brand p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-dark);
+}
+
+.form-control {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-light);
+}
+
+.btn-block {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.login-footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border-color);
+  padding-top: 16px;
+}
+
+/* =========================================
+   LAYOUT DASHBOARD & SIDEBAR (dashboard.html)
+   ========================================= */
+.app-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+  width: var(--sidebar-width);
+  background-color: var(--primary);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.sidebar-header {
+  padding: 20px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sidebar-header .brand-icon {
+  background: #ffffff;
+  color: var(--primary);
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+}
+
+.sidebar-header h2 {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.sidebar-header span {
+  display: block;
+  font-size: 11px;
+  opacity: 0.8;
+  font-weight: 400;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 14px 12px;
+  flex: 1;
+}
+
+.menu-section {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: rgba(255, 255, 255, 0.6);
+  padding: 14px 12px 6px;
+  font-weight: 600;
+}
+
+.sidebar-menu li a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  font-size: 14px;
+  border-radius: 8px;
+  margin-bottom: 3px;
+  transition: background 0.2s;
+}
+
+.sidebar-menu li a:hover,
+.sidebar-menu li a.active {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.submenu {
+  list-style: none;
+  padding-left: 16px;
+  margin-bottom: 6px;
+}
+
+.submenu li a {
+  font-size: 13px;
+  padding: 7px 12px;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Main Content Area */
+.main-content {
+  flex: 1;
+  margin-left: var(--sidebar-width);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Navbar */
+.topbar {
+  background: var(--bg-card);
+  height: 64px;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.page-title h1 {
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.user-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.role-badge {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid #c8e6c9;
+}
+
+.user-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.btn-logout {
+  background: var(--danger-soft);
+  color: var(--danger);
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn-logout:hover {
+  background: #ffcdd2;
+}
+
+/* Container Dashboard */
+.content-container {
+  padding: 28px;
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Grid Kartu Ringkasan (KPI) */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-bottom: 28px;
+}
+
+.kpi-card {
+  background: var(--bg-card);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  border-left: 4px solid var(--primary);
+}
+
+.kpi-card.warning {
+  border-left-color: var(--accent);
+}
+
+.kpi-card.danger {
+  border-left-color: var(--danger);
+}
+
+.kpi-card.info {
+  border-left-color: var(--info);
+}
+
+.kpi-label {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.kpi-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-dark);
+}
+
+.kpi-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+/* Panel & Tabel Data */
+.panel {
+  background: var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  margin-bottom: 24px;
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.panel-header h3 {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13.5px;
+}
+
+thead {
+  background-color: #f8fafc;
+  border-bottom: 1px solid var(--border-color);
+}
+
+th {
+  padding: 13px 18px;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+td {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-color);
+  vertical-align: middle;
+}
+
+tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+/* Badge Status Batch & Bentuk Produk */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.badge-aktif {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.badge-warning {
+  background: var(--warning-soft);
+  color: var(--accent);
+}
+
+.badge-expired {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.badge-habis {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.badge-bentuk {
+  background: var(--info-soft);
+  color: var(--info);
+}
+
+/* Responsif Tablet & Mobile */
+@media (max-width: 900px) {
+  .sidebar {
+    width: 220px;
+  }
+  .main-content {
+    margin-left: 220px;
+  }
+}
+
+@media (max-width: 768px) {
+  .app-wrapper {
+    flex-direction: column;
+  }
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+  .main-content {
+    margin-left: 0;
+  }
+  .topbar {
+    padding: 12px 16px;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .content-container {
+    padding: 16px;
+  }
+}
+
+/* =========================================
+   KOMPONEN TAMBAHAN DATA MASTER (TAB, TOOLBAR, MODAL)
+   ========================================= */
+
+/* Navigasi Tab Data Master */
+.master-tabs {
+  display: flex;
+  gap: 8px;
+  border-bottom: 2px solid var(--border-color);
+  margin-bottom: 22px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.tab-btn {
+  padding: 10px 18px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.tab-btn:hover {
+  color: var(--primary);
+}
+
+.tab-btn.active {
+  color: var(--primary);
+  border-bottom-color: var(--primary);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Toolbar Pencarian & Filter */
+.table-toolbar {
+  padding: 14px 22px;
+  background-color: #fafbfc;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-input {
+  padding: 8px 14px;
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  font-size: 13.5px;
+  min-width: 240px;
+}
+
+.filter-select {
+  padding: 8px 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 7px;
+  font-size: 13.5px;
+  background-color: #fff;
+}
+
+/* Tombol Aksi Kecil di Tabel */
+.action-group {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+}
+
+.btn-warning {
+  background-color: var(--warning-soft);
+  color: var(--accent);
+  border: 1px solid #ffe0b2;
+}
+
+.btn-warning:hover {
+  background-color: #ffe0b2;
+}
+
+.btn-danger {
+  background-color: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid #ffcdd2;
+}
+
+.btn-danger:hover {
+  background-color: #ffcdd2;
+}
+
+.btn-secondary {
+  background-color: #e2e8f0;
+  color: var(--text-dark);
+}
+
+.btn-secondary:hover {
+  background-color: #cbd5e1;
+}
+
+/* Badge Role Pengguna */
+.role-admin { background: #ede9fe; color: #5b21b6; }
+.role-gudang { background: #e0f2fe; color: #0369a1; }
+.role-kasir { background: #fef3c7; color: #b45309; }
+
+/* Modal Form Popup */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 200;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.modal-overlay.show {
+  display: flex;
+}
+
+.modal-box {
+  background: var(--bg-card);
+  width: 100%;
+  max-width: 520px;
+  border-radius: 12px;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  animation: modalFadeIn 0.2s ease-out;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-header {
+  padding: 16px 22px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-header h3 {
+  font-size: 16px;
+  color: var(--primary);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 20px 22px;
+  max-height: 75vh;
+  overflow-y: auto;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.modal-footer {
+  padding: 14px 22px;
+  background: #f8fafc;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   KOMPONEN TAMBAHAN OPERASIONAL GUDANG
+   ========================================= */
+.form-section-box {
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.form-section-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.summary-bar {
+  background: var(--primary-soft);
+  border: 1px solid #c8e6c9;
+  padding: 14px 20px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.summary-bar .total-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.summary-bar .total-amount {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.alert-box {
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.alert-warning {
+  background: var(--warning-soft);
+  border: 1px solid #ffe0b2;
+  color: #e65100;
+}
+
+.alert-info {
+  background: var(--info-soft);
+  border: 1px solid #b3e5fc;
+  color: #01579b;
+}
+
+.badge-musnah {
+  background: #334155;
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  .grid-3, .grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================
+   KOMPONEN TAMBAHAN KASIR & PENJUALAN
+   ========================================= */
+.pos-layout {
+  display: grid;
+  grid-template-columns: 1fr 370px;
+  gap: 20px;
+  align-items: start;
+}
+
+.checkout-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 84px;
+}
+
+.checkout-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 14px;
+}
+
+.checkout-total {
+  border-top: 2px dashed var(--border-color);
+  border-bottom: 2px dashed var(--border-color);
+  margin: 12px 0;
+  padding: 14px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.checkout-total span:first-child {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.checkout-total span:last-child {
+  font-weight: 800;
+  font-size: 24px;
+  color: var(--primary);
+}
+
+.kembalian-box {
+  background: var(--primary-soft);
+  border: 1px solid #c8e6c9;
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.kembalian-box span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.kembalian-box strong {
+  font-size: 18px;
+  color: var(--primary);
+}
+
+.kembalian-box.kurang {
+  background: var(--danger-soft);
+  border-color: #ffcdd2;
+}
+
+.kembalian-box.kurang span,
+.kembalian-box.kurang strong {
+  color: var(--danger);
+}
+
+.discount-tag {
+  display: inline-block;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+@media (max-width: 1050px) {
+  .pos-layout {
+    grid-template-columns: 1fr;
+  }
+  .checkout-card {
+    position: static;
+  }
+}
+
+/* =========================================
+   KOMPONEN TAMBAHAN HALAMAN LAPORAN & CETAK
+   ========================================= */
+.report-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+  padding: 18px 22px;
+  background-color: #f8fafc;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.report-stat {
+  background: #ffffff;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+
+.report-stat span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.report-stat strong {
+  display: block;
+  font-size: 18px;
+  color: var(--text-dark);
+  margin-top: 4px;
+}
+
+.btn-outline {
+  background-color: #ffffff;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--primary-soft);
+}
+
+/* Pengaturan khusus saat tombol Cetak / Print diklik */
+@media print {
+  .sidebar,
+  .topbar,
+  .master-tabs,
+  .table-toolbar,
+  .btn-print-hide {
+    display: none !important;
+  }
+  .main-content {
+    margin-left: 0 !important;
+  }
+  .content-container {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .panel {
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* =========================================================
+   GLOBAL FIT-TO-SCREEN (ANTI SCROLL HORIZONTAL)
+   ========================================================= */
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Mencegah flex & grid item melebar melebihi batas layar */
+.app-wrapper,
+.main-content,
+.content-container,
+.panel,
+.pos-layout,
+.pos-layout > div,
+.form-section-box {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* Sidebar lebih ringkas agar area kerja utama lebih lega */
+:root {
+  --sidebar-width: 225px;
+}
+
+.sidebar {
+  width: var(--sidebar-width);
+}
+
+.sidebar-header {
+  padding: 16px 16px;
+}
+
+.sidebar-menu {
+  padding: 10px 8px;
+}
+
+.sidebar-menu li a {
+  padding: 8px 10px;
+  font-size: 13px;
+}
+
+.main-content {
+  margin-left: var(--sidebar-width);
+  width: calc(100% - var(--sidebar-width));
+}
+
+.topbar {
+  padding: 0 20px;
+}
+
+.content-container {
+  padding: 18px 20px;
+}
+
+/* Toolbar & Input Pencarian fleksibel mengikuti lebar layar */
+.table-toolbar {
+  padding: 12px 16px;
+}
+
+.search-box {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.search-input {
+  min-width: 0 !important;
+  flex: 1 1 180px;
+  width: auto;
+}
+
+.filter-select {
+  min-width: 0;
+  flex: 0 1 auto;
+  max-width: 100%;
+}
+
+/* Tabel otomatis menyesuaikan lebar kontainer tanpa scroll samping */
+.table-responsive {
+  width: 100%;
+  overflow-x: visible;
+}
+
+table {
+  width: 100%;
+  table-layout: auto;
+}
+
+th {
+  padding: 10px 10px;
+  font-size: 11px;
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+td {
+  padding: 10px 10px;
+  font-size: 12.5px;
+  white-space: normal;
+  word-wrap: break-word;
+}
+
+/* Input di dalam tabel (Form Pembelian, Parcel, Kasir) agar muat sempurna */
+td .form-control,
+td input[type="number"],
+td input[type="text"],
+td input[type="date"],
+td select {
+  width: 100% !important;
+  min-width: 0 !important;
+  padding: 6px 8px;
+  font-size: 12.5px;
+}
+
+/* Penyesuaian proporsi kolom pada Form Pembelian & Kasir */
+#tabel-input-beli th:nth-child(1),
+#tabel-input-beli td:nth-child(1) { width: 20%; } /* Produk */
+#tabel-input-beli th:nth-child(2),
+#tabel-input-beli td:nth-child(2) { width: 10%; } /* Satuan */
+#tabel-input-beli th:nth-child(3),
+#tabel-input-beli td:nth-child(3) { width: 8%; }  /* Qty Besar */
+#tabel-input-beli th:nth-child(4),
+#tabel-input-beli td:nth-child(4) { width: 10%; } /* Konversi */
+#tabel-input-beli th:nth-child(5),
+#tabel-input-beli td:nth-child(5) { width: 12%; } /* Harga Beli */
+#tabel-input-beli th:nth-child(6),
+#tabel-input-beli td:nth-child(6) { width: 14%; } /* Kode Batch */
+#tabel-input-beli th:nth-child(7),
+#tabel-input-beli td:nth-child(7) { width: 13%; } /* Tgl ED */
+
+/* Layout POS Kasir lebih proporsional pada layar laptop 1366px */
+.pos-layout {
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 16px;
+}
+
+.checkout-card {
+  padding: 16px;
+}
+
+.checkout-total span:last-child {
+  font-size: 20px;
+}
+
+/* Grup tombol aksi bertumpuk rapi jika ruang sempit */
+.action-group {
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.btn-sm {
+  padding: 4px 8px;
+  font-size: 11.5px;
+}
+
+/* Responsif Layar Tablet & Laptop Kecil (<= 1180px) */
+@media (max-width: 1180px) {
+  :root {
+    --sidebar-width: 195px;
+  }
+  .pos-layout {
+    grid-template-columns: 1fr;
+  }
+  .checkout-card {
+    position: static;
+  }
+}
+
+/* Responsif Layar Kecil / Mobile (<= 820px) */
+@media (max-width: 820px) {
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+}

@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operasional Gudang - FreshTrack</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-wrapper">
+  <!-- SIDEBAR NAVIGASI TERPADU -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-icon">FT</div>
+      <div>
+        <h2>FreshTrack</h2>
+        <span>Inventaris Buah & Sayur</span>
+      </div>
+    </div>
+
+    <ul class="sidebar-menu">
+      <li><a href="dashboard.html">Dashboard</a></li>
+
+      <li class="menu-section">Data Master</li>
+      <li><a href="data-master.html?tab=tab-kategori">Kategori Produk</a></li>
+      <li><a href="data-master.html?tab=tab-produk">Produk</a></li>
+      <li><a href="data-master.html?tab=tab-supplier">Supplier</a></li>
+      <li><a href="data-master.html?tab=tab-pelanggan">Pelanggan</a></li>
+      <li><a href="data-master.html?tab=tab-pengguna">Pengguna (Admin)</a></li>
+
+      <li class="menu-section">Operasional Gudang</li>
+      <li><a href="operasional-gudang.html?tab=tab-pembelian" class="active" onclick="switchTab('tab-pembelian', event)">Transaksi Pembelian</a></li>
+      <li><a href="operasional-gudang.html?tab=tab-riwayat-beli" onclick="switchTab('tab-riwayat-beli', event)">Riwayat Pembelian</a></li>
+      <li><a href="operasional-gudang.html?tab=tab-stok-batch" onclick="switchTab('tab-stok-batch', event)">Daftar Stok Batch</a></li>
+      <li><a href="operasional-gudang.html?tab=tab-kedaluwarsa" onclick="switchTab('tab-kedaluwarsa', event)">Pemantauan Kedaluwarsa</a></li>
+      <li><a href="operasional-gudang.html?tab=tab-parcel" onclick="switchTab('tab-parcel', event)">Perakitan Parcel</a></li>
+      <li><a href="operasional-gudang.html?tab=tab-diskon" onclick="switchTab('tab-diskon', event)">Aturan Diskon</a></li>
+      <li><a href="operasional-gudang.html?tab=tab-pemusnahan" onclick="switchTab('tab-pemusnahan', event)">Pemusnahan Stok</a></li>
+
+      <li class="menu-section">Kasir & Transaksi</li>
+      <li><a href="kasir-penjualan.html?tab=tab-transaksi-jual">Transaksi Penjualan</a></li>
+      <li><a href="kasir-penjualan.html?tab=tab-riwayat-jual">Riwayat Penjualan</a></li>
+
+      <li class="menu-section">Laporan</li>
+      <li><a href="laporan.html?tab=tab-lap-stok">Laporan Stok & Kedaluwarsa</a></li>
+      <li><a href="laporan.html?tab=tab-lap-beli">Laporan Pembelian</a></li>
+      <li><a href="laporan.html?tab=tab-lap-jual">Laporan Penjualan</a></li>
+      <li><a href="laporan.html?tab=tab-lap-musnah">Laporan Pemusnahan</a></li>
+    </ul>
+  </aside>
+
+  <!-- KONTEN UTAMA -->
+  <div class="main-content">
+    <header class="topbar">
+      <div class="page-title">
+        <h1>Operasional Gudang & Inventaris Batch</h1>
+      </div>
+      <div class="user-profile">
+        <span class="role-badge">ROLE: GUDANG / ADMIN</span>
+        <span class="user-name">Andi Wijaya</span>
+        <a href="login.html" class="btn-logout">Logout</a>
+      </div>
+    </header>
+
+    <main class="content-container">
+
+      <!-- TAB NAVIGASI 7 MODUL GUDANG -->
+      <div class="master-tabs">
+        <button class="tab-btn active" data-target="tab-pembelian" onclick="switchTab('tab-pembelian', event)">1. Transaksi Pembelian</button>
+        <button class="tab-btn" data-target="tab-riwayat-beli" onclick="switchTab('tab-riwayat-beli', event)">2. Riwayat Pembelian</button>
+        <button class="tab-btn" data-target="tab-stok-batch" onclick="switchTab('tab-stok-batch', event)">3. Daftar Stok Batch</button>
+        <button class="tab-btn" data-target="tab-kedaluwarsa" onclick="switchTab('tab-kedaluwarsa', event)">4. Pemantauan Kedaluwarsa</button>
+        <button class="tab-btn" data-target="tab-parcel" onclick="switchTab('tab-parcel', event)">5. Perakitan Parcel</button>
+        <button class="tab-btn" data-target="tab-diskon" onclick="switchTab('tab-diskon', event)">6. Aturan Diskon</button>
+        <button class="tab-btn" data-target="tab-pemusnahan" onclick="switchTab('tab-pemusnahan', event)">7. Pemusnahan Stok</button>
+      </div>
+
+      <!-- =========================================================
+           TAB 1: TRANSAKSI PEMBELIAN (pembelian & detail_pembelian)
+           ========================================================= -->
+      <section id="tab-pembelian" class="tab-content active">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Catat Transaksi Pembelian dari Supplier</h3>
+            <span class="badge badge-aktif">Otomatis Membentuk Batch Stok Baru</span>
+          </div>
+          <div style="padding: 22px;">
+            <form onsubmit="event.preventDefault(); alert('Simulasi: Transaksi pembelian & batch stok siap dikirim ke Stored Procedure SQL Server!');">
+              
+              <!-- Header Pembelian -->
+              <div class="form-section-box">
+                <div class="form-section-title">Informasi Utama Pembelian</div>
+                <div class="grid-3">
+                  <div class="form-group">
+                    <label>Supplier Pemasok *</label>
+                    <select class="form-control" name="id_supplier" required>
+                      <option value="">-- Pilih Supplier --</option>
+                      <option value="1">CV. Agro Segar Lembang</option>
+                      <option value="2">UD. Kebun Buah Nusantara</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Tanggal Pembelian *</label>
+                    <input type="date" class="form-control" name="tanggal_pembelian" value="2026-12-14" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Petugas Pencatat</label>
+                    <input type="text" class="form-control" value="Andi Wijaya (GUDANG)" readonly style="background:#e2e8f0;">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Detail Item Pembelian (TVP) -->
+              <div class="form-section-box">
+                <div class="form-section-title">
+                  <span>Rincian Produk & Pembentukan Batch</span>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="tambahBarisBeli()">+ Tambah Baris Produk</button>
+                </div>
+
+                <div class="table-responsive">
+                  <table id="tabel-input-beli">
+                    <thead>
+                      <tr>
+                        <th>Produk</th>
+                        <th>Satuan Besar</th>
+                        <th>Qty Besar</th>
+                        <th>Konversi (Satuan Dasar)</th>
+                        <th>Harga Beli / Unit</th>
+                        <th>Kode Batch</th>
+                        <th>Tgl Kedaluwarsa</th>
+                        <th>Subtotal</th>
+                        <th>Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody id="tbody-beli">
+                      <tr>
+                        <td>
+                          <select class="form-control" required>
+                            <option value="1">Apel Fuji Premium (KG)</option>
+                            <option value="2">Bayam Hijau Organik (IKAT)</option>
+                            <option value="3">Jeruk Medan (KG)</option>
+                          </select>
+                        </td>
+                        <td>
+                          <select class="form-control" required>
+                            <option value="DUS">DUS</option>
+                            <option value="KRAT">KRAT</option>
+                            <option value="KARUNG">KARUNG</option>
+                            <option value="PETI">PETI</option>
+                          </select>
+                        </td>
+                        <td><input type="number" step="0.01" class="form-control" value="5" style="width: 85px;" required></td>
+                        <td><input type="number" step="0.01" class="form-control qty-kecil" value="50" oninput="hitungTotalBeli()" style="width: 100px;" required></td>
+                        <td><input type="number" class="form-control harga-beli" value="25000" oninput="hitungTotalBeli()" style="width: 120px;" required></td>
+                        <td><input type="text" class="form-control" value="BCH-202612-010" style="width: 145px;" required></td>
+                        <td><input type="date" class="form-control" value="2026-12-28" required></td>
+                        <td><strong class="row-subtotal">Rp 1.250.000</strong></td>
+                        <td><button type="button" class="btn btn-danger btn-sm" onclick="hapusBarisBeli(this)">Hapus</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="summary-bar">
+                  <span class="total-label">Total Nilai Transaksi Pembelian:</span>
+                  <span class="total-amount" id="grand-total-beli">Rp 1.250.000</span>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end; gap: 10px;">
+                <button type="reset" class="btn btn-secondary">Reset Form</button>
+                <button type="submit" class="btn btn-primary">Simpan Pembelian & Buat Batch</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 2: RIWAYAT PEMBELIAN
+           ========================================================= -->
+      <section id="tab-riwayat-beli" class="tab-content">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Riwayat Transaksi Pembelian</h3>
+            <button class="btn btn-primary" onclick="switchTab('tab-pembelian')">+ Pembelian Baru</button>
+          </div>
+          <div class="table-toolbar">
+            <div class="search-box">
+              <input type="text" class="search-input" placeholder="Cari nama supplier atau kode batch...">
+              <input type="date" class="filter-select" value="2026-12-14">
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID Pembelian</th>
+                  <th>Tanggal</th>
+                  <th>Supplier</th>
+                  <th>Petugas</th>
+                  <th>Jumlah Item</th>
+                  <th>Total Pembelian</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>#PB-2026-014</strong></td>
+                  <td>14 Des 2026</td>
+                  <td>CV. Agro Segar Lembang</td>
+                  <td>Andi Wijaya</td>
+                  <td>3 Produk (3 Batch)</td>
+                  <td><strong>Rp 2.450.000</strong></td>
+                  <td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-detail-beli')">Lihat Detail</button></td>
+                </tr>
+                <tr>
+                  <td><strong>#PB-2026-013</strong></td>
+                  <td>11 Des 2026</td>
+                  <td>UD. Kebun Buah Nusantara</td>
+                  <td>Budi Santoso</td>
+                  <td>2 Produk (2 Batch)</td>
+                  <td><strong>Rp 1.800.000</strong></td>
+                  <td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-detail-beli')">Lihat Detail</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 3: DAFTAR STOK BATCH (Tabel: batch_stok)
+           ========================================================= -->
+      <section id="tab-stok-batch" class="tab-content">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Daftar Persediaan Berdasarkan Batch</h3>
+            <a href="data-master.html?tab=tab-produk" class="btn btn-secondary btn-sm">Kelola Master Produk</a>
+          </div>
+          <div class="table-toolbar">
+            <div class="search-box">
+              <input type="text" class="search-input" placeholder="Cari kode batch atau nama produk...">
+              <select class="filter-select">
+                <option value="">Semua Status Batch</option>
+                <option value="AKTIF">AKTIF</option>
+                <option value="HABIS">HABIS</option>
+                <option value="KEDALUWARSA">KEDALUWARSA</option>
+                <option value="DIMUSNAHKAN">DIMUSNAHKAN</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode Batch</th>
+                  <th>Nama Produk</th>
+                  <th>Tgl Masuk</th>
+                  <th>Tgl Kedaluwarsa</th>
+                  <th>Harga Beli</th>
+                  <th>Stok Awal</th>
+                  <th>Sisa Stok</th>
+                  <th>Sisa Hari</th>
+                  <th>Status Batch</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>BCH-202612-001</strong></td>
+                  <td>Apel Fuji Premium</td>
+                  <td>10 Des 2026</td>
+                  <td>25 Des 2026</td>
+                  <td>Rp 25.000 / KG</td>
+                  <td>60.0 KG</td>
+                  <td><strong>45.5 KG</strong></td>
+                  <td>11 Hari</td>
+                  <td><span class="badge badge-aktif">AKTIF</span></td>
+                </tr>
+                <tr>
+                  <td><strong>BCH-202612-004</strong></td>
+                  <td>Bayam Hijau Organik</td>
+                  <td>13 Des 2026</td>
+                  <td>16 Des 2026</td>
+                  <td>Rp 3.000 / IKAT</td>
+                  <td>40.0 IKAT</td>
+                  <td><strong>18.0 IKAT</strong></td>
+                  <td>2 Hari</td>
+                  <td><span class="badge badge-aktif">AKTIF</span></td>
+                </tr>
+                <tr>
+                  <td><strong>BCH-202612-002</strong></td>
+                  <td>Mangga Harum Manis Kupas</td>
+                  <td>11 Des 2026</td>
+                  <td>13 Des 2026</td>
+                  <td>Rp 11.000 / PACK</td>
+                  <td>20.0 PACK</td>
+                  <td><strong>4.0 PACK</strong></td>
+                  <td>-1 Hari</td>
+                  <td><span class="badge badge-expired">KEDALUWARSA</span></td>
+                </tr>
+                <tr>
+                  <td><strong>BCH-202612-003</strong></td>
+                  <td>Jeruk Medan</td>
+                  <td>08 Des 2026</td>
+                  <td>20 Des 2026</td>
+                  <td>Rp 18.000 / KG</td>
+                  <td>35.0 KG</td>
+                  <td><strong>0.0 KG</strong></td>
+                  <td>6 Hari</td>
+                  <td><span class="badge badge-habis">HABIS</span></td>
+                </tr>
+                <tr>
+                  <td><strong>BCH-202611-019</strong></td>
+                  <td>Tomat Merah Segar</td>
+                  <td>28 Nov 2026</td>
+                  <td>04 Des 2026</td>
+                  <td>Rp 9.000 / KG</td>
+                  <td>25.0 KG</td>
+                  <td><strong>0.0 KG</strong></td>
+                  <td>-10 Hari</td>
+                  <td><span class="badge badge-musnah">DIMUSNAHKAN</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 4: PEMANTAUAN KEDALUWARSA
+           ========================================================= -->
+      <section id="tab-kedaluwarsa" class="tab-content">
+        <div class="alert-box alert-warning">
+          <strong>Perhatian Operasional:</strong> Batch berstatus <strong>KEDALUWARSA</strong> tidak dapat dijual pada transaksi kasir normal dan harus segera dicatat pada menu <strong>Pemusnahan Stok</strong>. Batch yang mendekati kedaluwarsa dapat diberikan potongan harga di menu <strong>Aturan Diskon</strong>.
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Pemantauan Batch Mendekati & Melewati Kedaluwarsa</h3>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Prioritas</th>
+                  <th>Kode Batch</th>
+                  <th>Produk</th>
+                  <th>Tgl Kedaluwarsa</th>
+                  <th>Sisa Masa Simpan</th>
+                  <th>Sisa Stok</th>
+                  <th>Status</th>
+                  <th>Tindakan Cepat</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="background-color: #fff5f5;">
+                  <td><span class="badge badge-expired">LEWAT ED</span></td>
+                  <td><strong>BCH-202612-002</strong></td>
+                  <td>Mangga Harum Manis Kupas</td>
+                  <td>13 Des 2026</td>
+                  <td><strong style="color: var(--danger);">Lewat 1 Hari</strong></td>
+                  <td>4.0 PACK</td>
+                  <td><span class="badge badge-expired">KEDALUWARSA</span></td>
+                  <td>
+                    <button class="btn btn-danger btn-sm" onclick="switchTab('tab-pemusnahan')">Musnahkan Stok</button>
+                  </td>
+                </tr>
+                <tr style="background-color: #fffaf0;">
+                  <td><span class="badge badge-warning">SEGERA ED</span></td>
+                  <td><strong>BCH-202612-004</strong></td>
+                  <td>Bayam Hijau Organik</td>
+                  <td>16 Des 2026</td>
+                  <td><strong style="color: var(--accent);">Sisa 2 Hari</strong></td>
+                  <td>18.0 IKAT</td>
+                  <td><span class="badge badge-aktif">AKTIF</span></td>
+                  <td>
+                    <button class="btn btn-warning btn-sm" onclick="switchTab('tab-diskon')">Pasang Diskon</button>
+                  </td>
+                </tr>
+                <tr style="background-color: #fffaf0;">
+                  <td><span class="badge badge-warning">SEGERA ED</span></td>
+                  <td><strong>BCH-202612-007</strong></td>
+                  <td>Parcel Buah Segar Spesial</td>
+                  <td>17 Des 2026</td>
+                  <td><strong style="color: var(--accent);">Sisa 3 Hari</strong></td>
+                  <td>6.0 PACK</td>
+                  <td><span class="badge badge-aktif">AKTIF</span></td>
+                  <td>
+                    <button class="btn btn-warning btn-sm" onclick="switchTab('tab-diskon')">Pasang Diskon</button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 5: PERAKITAN PARCEL (perakitan_parcel & detail)
+           ========================================================= -->
+      <section id="tab-parcel" class="tab-content">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Form Perakitan Produk Parcel</h3>
+            <span class="badge badge-bentuk">Bentuk Produk: PARCEL</span>
+          </div>
+          <div style="padding: 22px;">
+            <div class="alert-box alert-info">
+              <strong>Aturan Sistem:</strong> Tanggal kedaluwarsa batch hasil parcel <strong>tidak boleh melewati</strong> tanggal kedaluwarsa bahan baku yang paling awal digunakan.
+            </div>
+
+            <form onsubmit="event.preventDefault(); alert('Simulasi: Perakitan parcel berhasil! Stok batch bahan berkurang & batch parcel baru terbentuk.');">
+              <div class="form-section-box">
+                <div class="form-section-title">Target Batch Hasil Parcel</div>
+                <div class="grid-4">
+                  <div class="form-group">
+                    <label>Produk Parcel *</label>
+                    <select class="form-control" required>
+                      <option value="4">Parcel Buah Segar Spesial (PACK)</option>
+                      <option value="5">Parcel Buah & Sayur Sehat (PACK)</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Tanggal Perakitan *</label>
+                    <input type="date" class="form-control" value="2026-12-14" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Kode Batch Hasil *</label>
+                    <input type="text" class="form-control" value="PCL-202612-008" required>
+                  </div>
+                  <div class="form-group">
+                    <label>Jumlah Parcel Dibuat (INT) *</label>
+                    <input type="number" min="1" step="1" class="form-control" value="5" required>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Tanggal Kedaluwarsa Bahan Terawal (Otomatis)</label>
+                    <input type="text" id="ed-bahan-terawal" class="form-control" value="18 Des 2026 (Dari Batch Jeruk Medan)" readonly style="background:#e2e8f0; font-weight:600;">
+                  </div>
+                  <div class="form-group">
+                    <label>Tanggal Kedaluwarsa Hasil Parcel *</label>
+                    <input type="date" class="form-control" value="2026-12-18" max="2026-12-18" required>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-section-box">
+                <div class="form-section-title">
+                  <span>Komposisi Batch Bahan Baku yang Diambil</span>
+                  <button type="button" class="btn btn-primary btn-sm">+ Tambah Bahan Baku</button>
+                </div>
+                <div class="table-responsive">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Pilih Batch Bahan Baku (Status AKTIF)</th>
+                        <th>Tgl Kedaluwarsa Bahan</th>
+                        <th>Sisa Stok Tersedia</th>
+                        <th>Jumlah Diambil</th>
+                        <th>Aksi</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>
+                          <select class="form-control">
+                            <option>BCH-202612-001 — Apel Fuji Premium</option>
+                          </select>
+                        </td>
+                        <td>25 Des 2026</td>
+                        <td>45.5 KG</td>
+                        <td><input type="number" step="0.01" class="form-control" value="5.0" style="width: 110px;"></td>
+                        <td><button type="button" class="btn btn-danger btn-sm">Hapus</button></td>
+                      </tr>
+                      <tr>
+                        <td>
+                          <select class="form-control">
+                            <option>BCH-202612-006 — Jeruk Medan Pilihan</option>
+                          </select>
+                        </td>
+                        <td><strong style="color: var(--accent);">18 Des 2026 (Terawal)</strong></td>
+                        <td>22.0 KG</td>
+                        <td><input type="number" step="0.01" class="form-control" value="7.5" style="width: 110px;"></td>
+                        <td><button type="button" class="btn btn-danger btn-sm">Hapus</button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end;">
+                <button type="submit" class="btn btn-primary">Proses Perakitan Parcel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 6: ATURAN DISKON (Tabel: aturan_diskon)
+           ========================================================= -->
+      <section id="tab-diskon" class="tab-content">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Pengaturan Diskon Per Batch</h3>
+            <button class="btn btn-primary" onclick="openModal('modal-diskon')">+ Tambah Aturan Diskon</button>
+          </div>
+          <div style="padding: 14px 22px 0;">
+            <div class="alert-box alert-info" style="margin-bottom: 0;">
+              <strong>Ketentuan Database:</strong> Satu batch hanya dapat memiliki <strong>maksimal satu</strong> aturan diskon. Gunakan tombol <strong>Ubah</strong> untuk memperbarui aturan diskon pada batch yang sudah terdaftar.
+            </div>
+          </div>
+          <div class="table-responsive" style="margin-top: 14px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Kode Batch</th>
+                  <th>Nama Produk</th>
+                  <th>Nama Diskon</th>
+                  <th>Persentase</th>
+                  <th>Periode Berlaku</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>BCH-202612-004</strong></td>
+                  <td>Bayam Hijau Organik</td>
+                  <td>Cuci Gudang Sayur Segar</td>
+                  <td><strong style="color: var(--danger);">25.00 %</strong></td>
+                  <td>14 Des 2026 s/d 16 Des 2026</td>
+                  <td><span class="badge badge-aktif">BERLAKU</span></td>
+                  <td>
+                    <div class="action-group">
+                      <button class="btn btn-warning btn-sm" onclick="openModal('modal-diskon')">Ubah</button>
+                      <button class="btn btn-danger btn-sm">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>BCH-202612-007</strong></td>
+                  <td>Parcel Buah Segar Spesial</td>
+                  <td>Promo Akhir Pekan</td>
+                  <td><strong style="color: var(--danger);">15.00 %</strong></td>
+                  <td>14 Des 2026 s/d 17 Des 2026</td>
+                  <td><span class="badge badge-aktif">BERLAKU</span></td>
+                  <td>
+                    <div class="action-group">
+                      <button class="btn btn-warning btn-sm" onclick="openModal('modal-diskon')">Ubah</button>
+                      <button class="btn btn-danger btn-sm">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           TAB 7: PEMUSNAHAN STOK (Tabel: pemusnahan_stok)
+           ========================================================= -->
+      <section id="tab-pemusnahan" class="tab-content">
+        <div class="panel">
+          <div class="panel-header">
+            <h3>Pencatatan & Riwayat Pemusnahan Stok</h3>
+            <button class="btn btn-danger" onclick="openModal('modal-pemusnahan')">+ Catat Pemusnahan Stok</button>
+          </div>
+          <div class="table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tgl Musnah</th>
+                  <th>Kode Batch</th>
+                  <th>Nama Produk</th>
+                  <th>Jumlah Dimusnahkan</th>
+                  <th>Alasan Pemusnahan</th>
+                  <th>Status Akhir Batch</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>05 Des 2026</td>
+                  <td><strong>BCH-202611-019</strong></td>
+                  <td>Tomat Merah Segar</td>
+                  <td><strong>12.5 KG</strong></td>
+                  <td>Melewati tanggal kedaluwarsa & mulai membusuk</td>
+                  <td><span class="badge badge-musnah">DIMUSNAHKAN</span></td>
+                </tr>
+                <tr>
+                  <td>12 Des 2026</td>
+                  <td><strong>BCH-202612-001</strong></td>
+                  <td>Apel Fuji Premium</td>
+                  <td><strong>2.0 KG</strong></td>
+                  <td>Buah memar/rusak saat penyortiran gudang</td>
+                  <td><span class="badge badge-aktif">AKTIF (Sisa 45.5 KG)</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- =========================================================
+     MODAL FORM OPERASIONAL GUDANG
+     ========================================================= -->
+
+<!-- Modal Detail Pembelian -->
+<div id="modal-detail-beli" class="modal-overlay">
+  <div class="modal-box" style="max-width: 650px;">
+    <div class="modal-header">
+      <h3>Rincian Transaksi Pembelian #PB-2026-014</h3>
+      <button class="modal-close" onclick="closeModal('modal-detail-beli')">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size: 13px; margin-bottom: 12px;">
+        <strong>Supplier:</strong> CV. Agro Segar Lembang &bull; <strong>Tanggal:</strong> 14 Des 2026
+      </p>
+      <table>
+        <thead>
+          <tr>
+            <th>Produk</th>
+            <th>Kemasan</th>
+            <th>Konversi</th>
+            <th>Harga Beli</th>
+            <th>Subtotal</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Apel Fuji Premium</td>
+            <td>5 DUS</td>
+            <td>50 KG</td>
+            <td>Rp 25.000</td>
+            <td>Rp 1.250.000</td>
+          </tr>
+          <tr>
+            <td>Bayam Hijau Organik</td>
+            <td>4 KRAT</td>
+            <td>400 IKAT</td>
+            <td>Rp 3.000</td>
+            <td>Rp 1.200.000</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-secondary" onclick="closeModal('modal-detail-beli')">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Aturan Diskon -->
+<div id="modal-diskon" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Form Aturan Diskon Batch</h3>
+      <button class="modal-close" onclick="closeModal('modal-diskon')">&times;</button>
+    </div>
+    <form onsubmit="event.preventDefault(); closeModal('modal-diskon'); alert('Simulasi: Aturan diskon disimpan!');">
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Pilih Batch Stok *</label>
+          <select class="form-control" name="id_batch" required>
+            <option value="4">BCH-202612-004 — Bayam Hijau Organik (ED: 16 Des 2026)</option>
+            <option value="1">BCH-202612-001 — Apel Fuji Premium (ED: 25 Des 2026)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Nama Diskon *</label>
+          <input type="text" class="form-control" name="nama_diskon" placeholder="Contoh: Diskon Cepat Habis" required>
+        </div>
+        <div class="form-group">
+          <label>Persentase Diskon (%) *</label>
+          <input type="number" step="0.01" min="1" max="100" class="form-control" name="persen_diskon" placeholder="Contoh: 20" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tanggal Mulai *</label>
+            <input type="date" class="form-control" name="tanggal_mulai" value="2026-12-14" required>
+          </div>
+          <div class="form-group">
+            <label>Tanggal Selesai *</label>
+            <input type="date" class="form-control" name="tanggal_selesai" required>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('modal-diskon')">Batal</button>
+        <button type="submit" class="btn btn-primary">Simpan Diskon</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Modal Pemusnahan Stok -->
+<div id="modal-pemusnahan" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 style="color: var(--danger);">Catat Pemusnahan Stok Batch</h3>
+      <button class="modal-close" onclick="closeModal('modal-pemusnahan')">&times;</button>
+    </div>
+    <form onsubmit="event.preventDefault(); closeModal('modal-pemusnahan'); alert('Simulasi: Pemusnahan stok tercatat & sisa stok batch diperbarui!');">
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Pilih Batch yang Dimusnahkan *</label>
+          <select class="form-control" name="id_batch" required>
+            <option value="2">BCH-202612-002 — Mangga Kupas (Sisa: 4.0 PACK | KEDALUWARSA)</option>
+            <option value="4">BCH-202612-004 — Bayam Hijau (Sisa: 18.0 IKAT | AKTIF)</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Tanggal Pemusnahan *</label>
+            <input type="date" class="form-control" name="tanggal_musnah" value="2026-12-14" required>
+          </div>
+          <div class="form-group">
+            <label>Jumlah Dimusnahkan *</label>
+            <input type="number" step="0.01" class="form-control" name="jumlah_musnah" placeholder="Maksimal sesuai sisa stok" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Alasan Pemusnahan *</label>
+          <textarea class="form-control" name="alasan" rows="3" placeholder="Contoh: Stok telah kedaluwarsa / rusak fisik" required></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('modal-pemusnahan')">Batal</button>
+        <button type="submit" class="btn btn-danger">Konfirmasi Pemusnahan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- SCRIPT NAVIGASI TAB, MODAL & KALKULASI PEMBELIAN -->
+<script>
+  function switchTab(tabId, event) {
+    if (event) event.preventDefault();
+    
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+    
+    const targetBtn = document.querySelector(`.tab-btn[data-target="${tabId}"]`);
+    const targetContent = document.getElementById(tabId);
+    
+    if (targetBtn && targetContent) {
+      targetBtn.classList.add('active');
+      targetContent.classList.add('active');
+    }
+
+    document.querySelectorAll('.sidebar-menu a').forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') && link.getAttribute('href').includes(tabId)) {
+        link.classList.add('active');
+      }
+    });
+
+    const newUrl = `${window.location.pathname}?tab=${tabId}`;
+    window.history.replaceState(null, '', newUrl);
+  }
+
+  function openModal(modalId) {
+    document.getElementById(modalId).classList.add('show');
+  }
+
+  function closeModal(modalId) {
+    document.getElementById(modalId).classList.remove('show');
+  }
+
+  window.onclick = function(event) {
+    if (event.target.classList.contains('modal-overlay')) {
+      event.target.classList.remove('show');
+    }
+  }
+
+  // Kalkulasi otomatis subtotal & total pada form pembelian
+  function hitungTotalBeli() {
+    let grandTotal = 0;
+    document.querySelectorAll('#tbody-beli tr').forEach(row => {
+      const qty = parseFloat(row.querySelector('.qty-kecil').value) || 0;
+      const harga = parseFloat(row.querySelector('.harga-beli').value) || 0;
+      const subtotal = qty * harga;
+      grandTotal += subtotal;
+      row.querySelector('.row-subtotal').textContent = 'Rp ' + subtotal.toLocaleString('id-ID');
+    });
+    document.getElementById('grand-total-beli').textContent = 'Rp ' + grandTotal.toLocaleString('id-ID');
+  }
+
+  function tambahBarisBeli() {
+    const tbody = document.getElementById('tbody-beli');
+    const rowCount = tbody.rows.length + 11;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>
+        <select class="form-control" required>
+          <option value="2">Bayam Hijau Organik (IKAT)</option>
+          <option value="1">Apel Fuji Premium (KG)</option>
+          <option value="3">Jeruk Medan (KG)</option>
+        </select>
+      </td>
+      <td>
+        <select class="form-control" required>
+          <option value="KRAT">KRAT</option>
+          <option value="DUS">DUS</option>
+          <option value="KARUNG">KARUNG</option>
+          <option value="PETI">PETI</option>
+        </select>
+      </td>
+      <td><input type="number" step="0.01" class="form-control" value="2" style="width: 85px;" required></td>
+      <td><input type="number" step="0.01" class="form-control qty-kecil" value="20" oninput="hitungTotalBeli()" style="width: 100px;" required></td>
+      <td><input type="number" class="form-control harga-beli" value="3000" oninput="hitungTotalBeli()" style="width: 120px;" required></td>
+      <td><input type="text" class="form-control" value="BCH-202612-0${rowCount}" style="width: 145px;" required></td>
+      <td><input type="date" class="form-control" value="2026-12-18" required></td>
+      <td><strong class="row-subtotal">Rp 60.000</strong></td>
+      <td><button type="button" class="btn btn-danger btn-sm" onclick="hapusBarisBeli(this)">Hapus</button></td>
+    `;
+    tbody.appendChild(tr);
+    hitungTotalBeli();
+  }
+
+  function hapusBarisBeli(btn) {
+    const tbody = document.getElementById('tbody-beli');
+    if (tbody.rows.length > 1) {
+      btn.closest('tr').remove();
+      hitungTotalBeli();
+    } else {
+      alert('Minimal harus terdapat 1 produk dalam transaksi pembelian.');
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const params = new URLSearchParams(window.location.search);
+    const activeTab = params.get('tab');
+    if (activeTab && document.getElementById(activeTab)) {
+      switchTab(activeTab);
+    }
+  });
+</script>
+
+</body>
+</html>

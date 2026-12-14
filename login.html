@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - FreshTrack</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-body">
+
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="login-logo">FT</div>
+      <h1>FreshTrack</h1>
+      <p>Sistem Manajemen Inventaris & Kedaluwarsa Buah dan Sayur</p>
+    </div>
+
+    <!-- Action diarahkan sementara ke dashboard.html untuk preview statis -->
+    <form action="dashboard.html" method="GET">
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input 
+          type="text" 
+          id="username" 
+          name="username" 
+          class="form-control" 
+          placeholder="Masukkan username Anda" 
+          required 
+          autofocus
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          class="form-control" 
+          placeholder="Masukkan password Anda" 
+          required
+        >
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">
+        Login ke Sistem
+      </button>
+    </form>
+
+    <div class="login-footer">
+      Hak Akses Role: <strong>ADMIN</strong> &bull; <strong>GUDANG</strong> &bull; <strong>KASIR</strong>
+    </div>
+  </div>
+
+</body>
+</html>

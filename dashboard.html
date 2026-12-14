@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - FreshTrack</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-wrapper">
+  <!-- SIDEBAR NAVIGASI -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="brand-icon">FT</div>
+      <div>
+        <h2>FreshTrack</h2>
+        <span>Inventaris Buah & Sayur</span>
+      </div>
+    </div>
+
+    <ul class="sidebar-menu">
+      <li><a href="dashboard.html" class="active">Dashboard</a></li>
+
+      <li class="menu-section">Data Master</li>
+      <li><a href="data-master.html?tab=tab-kategori">Kategori Produk</a></li>
+      <li><a href="data-master.html?tab=tab-produk">Produk</a></li>
+      <li><a href="data-master.html?tab=tab-supplier">Supplier</a></li>
+      <li><a href="data-master.html?tab=tab-pelanggan">Pelanggan</a></li>
+      <li><a href="data-master.html?tab=tab-pengguna">Pengguna (Admin)</a></li>
+
+      <li class="menu-section">Operasional Gudang</li>
+      <li><a href="operasional-gudang.html?tab=tab-pembelian">Transaksi Pembelian</a></li>
+      <li><a href="operasional-gudang.html?tab=tab-riwayat-beli">Riwayat Pembelian</a></li>
+      <li><a href="operasional-gudang.html?tab=tab-stok-batch">Daftar Stok Batch</a></li>
+      <li><a href="operasional-gudang.html?tab=tab-kedaluwarsa">Pemantauan Kedaluwarsa</a></li>
+      <li><a href="operasional-gudang.html?tab=tab-parcel">Perakitan Parcel</a></li>
+      <li><a href="operasional-gudang.html?tab=tab-diskon">Aturan Diskon</a></li>
+      <li><a href="operasional-gudang.html?tab=tab-pemusnahan">Pemusnahan Stok</a></li>
+
+      <li class="menu-section">Kasir & Transaksi</li>
+      <li><a href="kasir-penjualan.html?tab=tab-transaksi-jual">Transaksi Penjualan</a></li>
+      <li><a href="kasir-penjualan.html?tab=tab-riwayat-jual">Riwayat Penjualan</a></li>
+
+      <li class="menu-section">Laporan</li>
+      <li><a href="laporan.html?tab=tab-lap-stok">Laporan Stok & Kedaluwarsa</a></li>
+      <li><a href="laporan.html?tab=tab-lap-beli">Laporan Pembelian</a></li>
+      <li><a href="laporan.html?tab=tab-lap-jual">Laporan Penjualan</a></li>
+      <li><a href="laporan.html?tab=tab-lap-musnah">Laporan Pemusnahan</a></li>
+    </ul>
+    </ul>
+  </aside>
+
+  <!-- KONTEN UTAMA -->
+  <div class="main-content">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="page-title">
+        <h1>Dashboard Operasional</h1>
+      </div>
+      <div class="user-profile">
+        <span class="role-badge">ROLE: ADMIN</span>
+        <span class="user-name">Budi Santoso</span>
+        <a href="login.html" class="btn-logout">Logout</a>
+      </div>
+    </header>
+
+    <!-- Area Isi Dashboard -->
+    <main class="content-container">
+      
+      <!-- Ringkasan KPI (Placeholder tampilan awal sebelum terhubung DB) -->
+      <section class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label">Total Jenis Produk</div>
+          <div class="kpi-value">48</div>
+          <div class="kpi-sub">Kategori Buah & Sayur</div>
+        </div>
+
+        <div class="kpi-card info">
+          <div class="kpi-label">Batch Stok Aktif</div>
+          <div class="kpi-value">112 Batch</div>
+          <div class="kpi-sub">Siap untuk transaksi penjualan</div>
+        </div>
+
+        <div class="kpi-card warning">
+          <div class="kpi-label">Mendekati Kedaluwarsa</div>
+          <div class="kpi-value">7 Batch</div>
+          <div class="kpi-sub">Sisa masa simpan &le; 3 hari</div>
+        </div>
+
+        <div class="kpi-card danger">
+          <div class="kpi-label">Batch Kedaluwarsa</div>
+          <div class="kpi-value">2 Batch</div>
+          <div class="kpi-sub">Perlu segera dimusnahkan</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-label">Penjualan Hari Ini</div>
+          <div class="kpi-value">Rp 4.850.000</div>
+          <div class="kpi-sub">24 Transaksi (Eceran & Grosir)</div>
+        </div>
+
+        <div class="kpi-card info">
+          <div class="kpi-label">Pembelian Bulan Ini</div>
+          <div class="kpi-value">Rp 18.200.000</div>
+          <div class="kpi-sub">14 Transaksi dari Supplier</div>
+        </div>
+      </section>
+
+      <!-- Tabel Pemantauan Batch & Kedaluwarsa -->
+      <section class="panel">
+        <div class="panel-header">
+          <h3>Pemantauan Batch Stok & Masa Kedaluwarsa</h3>
+          <a href="#" class="btn btn-primary">+ Catat Pembelian Baru</a>
+        </div>
+
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Kode Batch</th>
+                <th>Nama Produk</th>
+                <th>Bentuk</th>
+                <th>Tgl Masuk</th>
+                <th>Tgl Kedaluwarsa</th>
+                <th>Sisa Stok</th>
+                <th>Sisa Hari</th>
+                <th>Status Batch</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>BCH-202612-001</strong></td>
+                <td>Apel Fuji Premium</td>
+                <td><span class="badge badge-bentuk">SEGAR</span></td>
+                <td>10 Des 2026</td>
+                <td>25 Des 2026</td>
+                <td>45.5 KG</td>
+                <td>11 Hari</td>
+                <td><span class="badge badge-aktif">AKTIF</span></td>
+              </tr>
+              <tr>
+                <td><strong>BCH-202612-004</strong></td>
+                <td>Bayam Hijau Organik</td>
+                <td><span class="badge badge-bentuk">SEGAR</span></td>
+                <td>13 Des 2026</td>
+                <td>16 Des 2026</td>
+                <td>18.0 IKAT</td>
+                <td>2 Hari</td>
+                <td><span class="badge badge-warning">MENDEKATI ED</span></td>
+              </tr>
+              <tr>
+                <td><strong>BCH-202612-007</strong></td>
+                <td>Parcel Buah Segar Spesial</td>
+                <td><span class="badge badge-bentuk">PARCEL</span></td>
+                <td>12 Des 2026</td>
+                <td>17 Des 2026</td>
+                <td>6.0 PACK</td>
+                <td>3 Hari</td>
+                <td><span class="badge badge-warning">MENDEKATI ED</span></td>
+              </tr>
+              <tr>
+                <td><strong>BCH-202612-002</strong></td>
+                <td>Mangga Harum Manis Kupas</td>
+                <td><span class="badge badge-bentuk">KUPAS</span></td>
+                <td>11 Des 2026</td>
+                <td>13 Des 2026</td>
+                <td>4.0 PACK</td>
+                <td>Lewat 1 Hari</td>
+                <td><span class="badge badge-expired">KEDALUWARSA</span></td>
+              </tr>
+              <tr>
+                <td><strong>BCH-202612-003</strong></td>
+                <td>Jeruk Medan</td>
+                <td><span class="badge badge-bentuk">SEGAR</span></td>
+                <td>08 Des 2026</td>
+                <td>20 Des 2026</td>
+                <td>0.0 KG</td>
+                <td>6 Hari</td>
+                <td><span class="badge badge-habis">HABIS</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+</body>
+</html>
