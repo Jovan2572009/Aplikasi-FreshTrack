@@ -1,573 +1,890 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kasir & Transaksi Penjualan - FreshTrack</title>
+  <title>Kasir &amp; Transaksi Penjualan - FreshTrack</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<div class="app-wrapper">
-  <!-- SIDEBAR NAVIGASI TERPADU -->
-  <aside class="sidebar">
-    <div class="sidebar-header">
-      <div class="brand-icon">FT</div>
-      <div>
-        <h2>FreshTrack</h2>
-        <span>Inventaris Buah & Sayur</span>
-      </div>
-    </div>
-
-    <ul class="sidebar-menu">
-      <li><a href="dashboard.html">Dashboard</a></li>
-
-      <li class="menu-section">Data Master</li>
-      <li><a href="data-master.html?tab=tab-kategori">Kategori Produk</a></li>
-      <li><a href="data-master.html?tab=tab-produk">Produk</a></li>
-      <li><a href="data-master.html?tab=tab-supplier">Supplier</a></li>
-      <li><a href="data-master.html?tab=tab-pelanggan">Pelanggan</a></li>
-      <li><a href="data-master.html?tab=tab-pengguna">Pengguna (Admin)</a></li>
-
-      <li class="menu-section">Operasional Gudang</li>
-      <li><a href="operasional-gudang.html?tab=tab-pembelian">Transaksi Pembelian</a></li>
-      <li><a href="operasional-gudang.html?tab=tab-riwayat-beli">Riwayat Pembelian</a></li>
-      <li><a href="operasional-gudang.html?tab=tab-stok-batch">Daftar Stok Batch</a></li>
-      <li><a href="operasional-gudang.html?tab=tab-kedaluwarsa">Pemantauan Kedaluwarsa</a></li>
-      <li><a href="operasional-gudang.html?tab=tab-parcel">Perakitan Parcel</a></li>
-      <li><a href="operasional-gudang.html?tab=tab-diskon">Aturan Diskon</a></li>
-      <li><a href="operasional-gudang.html?tab=tab-pemusnahan">Pemusnahan Stok</a></li>
-
-      <li class="menu-section">Kasir & Transaksi</li>
-      <li><a href="kasir-penjualan.html?tab=tab-transaksi-jual" class="active" onclick="switchTab('tab-transaksi-jual', event)">Transaksi Penjualan</a></li>
-      <li><a href="kasir-penjualan.html?tab=tab-riwayat-jual" onclick="switchTab('tab-riwayat-jual', event)">Riwayat Penjualan</a></li>
-
-      <li class="menu-section">Laporan</li>
-      <li><a href="laporan.html?tab=tab-lap-stok">Laporan Stok & Kedaluwarsa</a></li>
-      <li><a href="laporan.html?tab=tab-lap-beli">Laporan Pembelian</a></li>
-      <li><a href="laporan.html?tab=tab-lap-jual">Laporan Penjualan</a></li>
-      <li><a href="laporan.html?tab=tab-lap-musnah">Laporan Pemusnahan</a></li>
-    </ul>
-  </aside>
-
-  <!-- KONTEN UTAMA -->
-  <div class="main-content">
-    <header class="topbar">
-      <div class="page-title">
-        <h1>Kasir & Transaksi Penjualan</h1>
-      </div>
-      <div class="user-profile">
-        <span class="role-badge">ROLE: KASIR / ADMIN</span>
-        <span class="user-name">Rina Marlina</span>
-        <a href="login.html" class="btn-logout">Logout</a>
-      </div>
-    </header>
-
-    <main class="content-container">
-
-      <!-- TAB NAVIGASI KASIR -->
-      <div class="master-tabs">
-        <button class="tab-btn active" data-target="tab-transaksi-jual" onclick="switchTab('tab-transaksi-jual', event)">1. Transaksi Penjualan (POS)</button>
-        <button class="tab-btn" data-target="tab-riwayat-jual" onclick="switchTab('tab-riwayat-jual', event)">2. Riwayat Penjualan</button>
+  <div class="app-wrapper">
+    <!-- SIDEBAR NAVIGASI TERPADU -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon">FT</div>
+        <div>
+          <h2>FreshTrack</h2>
+          <span>Inventaris Buah &amp; Sayur</span>
+        </div>
       </div>
 
-      <!-- =========================================================
-           TAB 1: TRANSAKSI PENJUALAN (penjualan & detail_penjualan)
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html">Dashboard</a></li>
+
+        <li class="menu-section">Data Master</li>
+        <li><a href="data-master.html?tab=tab-kategori">Kategori Produk</a></li>
+        <li><a href="data-master.html?tab=tab-produk">Produk</a></li>
+        <li><a href="data-master.html?tab=tab-supplier">Supplier</a></li>
+        <li><a href="data-master.html?tab=tab-pelanggan">Pelanggan</a></li>
+        <li><a href="data-master.html?tab=tab-pengguna">Pengguna (Admin)</a></li>
+
+        <li class="menu-section">Operasional Gudang</li>
+        <li><a href="operasional-gudang.html?tab=tab-pembelian">Transaksi Pembelian</a></li>
+        <li><a href="operasional-gudang.html?tab=tab-riwayat-beli">Riwayat Pembelian</a></li>
+        <li><a href="operasional-gudang.html?tab=tab-stok-batch">Daftar Stok Batch</a></li>
+        <li><a href="operasional-gudang.html?tab=tab-kedaluwarsa">Pemantauan Kedaluwarsa</a></li>
+        <li><a href="operasional-gudang.html?tab=tab-parcel">Perakitan Parcel</a></li>
+        <li><a href="operasional-gudang.html?tab=tab-diskon">Aturan Diskon</a></li>
+        <li><a href="operasional-gudang.html?tab=tab-pemusnahan">Pemusnahan Stok</a></li>
+
+        <li class="menu-section">Kasir &amp; Transaksi</li>
+        <li><a href="kasir-penjualan.html?tab=tab-transaksi-jual" class="active"
+            onclick="switchTab('tab-transaksi-jual', event)">Transaksi Penjualan</a></li>
+        <li><a href="kasir-penjualan.html?tab=tab-riwayat-jual" onclick="switchTab('tab-riwayat-jual', event)">Riwayat
+            Penjualan</a></li>
+
+        <li class="menu-section">Laporan</li>
+        <li><a href="laporan.html?tab=tab-lap-stok">Laporan Stok &amp; Kedaluwarsa</a></li>
+        <li><a href="laporan.html?tab=tab-lap-beli">Laporan Pembelian</a></li>
+        <li><a href="laporan.html?tab=tab-lap-jual">Laporan Penjualan</a></li>
+        <li><a href="laporan.html?tab=tab-lap-musnah">Laporan Pemusnahan</a></li>
+      </ul>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <div class="main-content">
+      <header class="topbar">
+        <div class="page-title">
+          <h1>Kasir &amp; Transaksi Penjualan</h1>
+        </div>
+        <div class="user-profile">
+          <span class="role-badge">ROLE: KASIR / ADMIN</span>
+          <span class="user-name">Kasir Toko (kasir1)</span>
+          <a href="login.html" class="btn-logout">Logout</a>
+        </div>
+      </header>
+
+      <main class="content-container">
+
+        <!-- TAB NAVIGASI KASIR -->
+        <div class="master-tabs">
+          <button type="button" class="tab-btn active" data-target="tab-transaksi-jual"
+            onclick="switchTab('tab-transaksi-jual', event)">1. Transaksi Penjualan (POS)</button>
+          <button type="button" class="tab-btn" data-target="tab-riwayat-jual"
+            onclick="switchTab('tab-riwayat-jual', event)">2. Riwayat Penjualan</button>
+        </div>
+
+        <!-- =========================================================
+           TAB 1: TRANSAKSI PENJUALAN (sp_checkout_penjualan + FEFO)
            ========================================================= -->
-      <section id="tab-transaksi-jual" class="tab-content active">
-        <form onsubmit="prosesSimpanPenjualan(event)">
-          <div class="pos-layout">
-            
-            <!-- KOLOM KIRI: INFORMASI PELANGGAN & DAFTAR ITEM BATCH -->
-            <div>
-              <!-- Header Transaksi -->
-              <div class="panel">
-                <div class="panel-header">
-                  <h3>Informasi Transaksi & Pelanggan</h3>
-                  <span class="badge badge-aktif">Hanya Batch AKTIF & Belum Kedaluwarsa</span>
+        <section id="tab-transaksi-jual" class="tab-content active">
+          <form onsubmit="prosesSimpanPenjualan(event)">
+            <div class="pos-layout">
+
+              <!-- KOLOM KIRI -->
+              <div>
+                <div class="panel">
+                  <div class="panel-header">
+                    <h3>Informasi Transaksi &amp; Pelanggan</h3>
+                    <span class="badge badge-aktif">FEFO Otomatis (fn_preview_alokasi_fefo)</span>
+                  </div>
+                  <div class="panel-body">
+                    <div class="grid-3">
+                      <div class="form-group" style="margin-bottom: 0;">
+                        <label>Pelanggan (Opsional)</label>
+                        <select class="form-control" name="id_pelanggan">
+                          <option value="">-- Umum / Tanpa Pelanggan --</option>
+                          <option value="1">Budi Santoso</option>
+                          <option value="2">Siti Aminah</option>
+                        </select>
+                      </div>
+                      <div class="form-group" style="margin-bottom: 0;">
+                        <label>Tanggal Penjualan *</label>
+                        <input type="datetime-local" class="form-control" name="tanggal_penjualan"
+                          value="2026-12-20T19:15" onchange="hitungTotalJual()" required>
+                      </div>
+                      <div class="form-group" style="margin-bottom: 0;">
+                        <label>Kasir Bertugas</label>
+                        <input type="text" class="form-control" value="Kasir Toko (kasir1)" readonly>
+                      </div>
+                    </div>
+                  </div>
                 </div>
-                <div style="padding: 18px 22px;">
-                  <div class="grid-3">
-                    <div class="form-group" style="margin-bottom: 0;">
-                      <label>Pelanggan (Opsional)</label>
-                      <select class="form-control" name="id_pelanggan">
-                        <option value="">-- Umum / Tanpa Pelanggan --</option>
-                        <option value="1">Restoran Sehat Alami</option>
-                        <option value="2">Siti Aminah (Grosir Pasar)</option>
-                      </select>
-                    </div>
-                    <div class="form-group" style="margin-bottom: 0;">
-                      <label>Tanggal Penjualan *</label>
-                      <input type="date" class="form-control" name="tanggal_penjualan" value="2026-12-14" required>
-                    </div>
-                    <div class="form-group" style="margin-bottom: 0;">
-                      <label>Kasir Bertugas</label>
-                      <input type="text" class="form-control" value="Rina Marlina (KASIR)" readonly style="background: #e2e8f0;">
-                    </div>
+
+                <div class="panel">
+                  <div class="panel-header">
+                    <h3>Keranjang Produk (TVP_ItemPenjualan)</h3>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="tambahBarisJual()">+ Tambah
+                      Produk</button>
+                  </div>
+
+                  <div class="table-responsive">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th>Produk (Stok Layak Jual)</th>
+                          <th>Kuantitas</th>
+                          <th>Metode Otomatis</th>
+                          <th>Preview Alokasi FEFO</th>
+                          <th>Subtotal Net</th>
+                          <th>Aksi</th>
+                        </tr>
+                      </thead>
+                      <tbody id="tbody-jual">
+                        <tr>
+                          <td>
+                            <select class="form-control produk-select" onchange="hitungTotalJual()" required>
+                              <option value="1" data-satuan="KG" data-stok="6.50" data-eceran="45000"
+                                data-grosir="40000" data-mingrosir="3.00" selected>
+                                Apel Fuji (Stok: 6.50 KG)
+                              </option>
+                              <option value="5" data-satuan="KG" data-stok="11.00" data-eceran="30000"
+                                data-grosir="26000" data-mingrosir="5.00">
+                                Jeruk Medan (Stok: 11.00 KG)
+                              </option>
+                              <option value="4" data-satuan="IKAT" data-stok="20.00" data-eceran="5000"
+                                data-grosir="4000" data-mingrosir="10.00">
+                                Bayam Hijau (Stok: 20.00 IKAT)
+                              </option>
+                              <option value="3" data-satuan="PACK" data-stok="2.00" data-eceran="75000"
+                                data-grosir="70000" data-mingrosir="3.00">
+                                Parcel Buah Mini (Stok: 2.00 PACK)
+                              </option>
+                            </select>
+                            <small class="text-muted-sm info-grosir">Min. Grosir: 3.00 KG</small>
+                          </td>
+                          <td>
+                            <input type="number" step="0.01" min="0.01" class="form-control qty-jual" value="3.00"
+                              oninput="hitungTotalJual()" style="width: 95px;" required>
+                            <small class="text-danger-sm peringatan-stok" style="display: none;">Melebihi stok layak
+                              jual!</small>
+                          </td>
+                          <td><span class="badge badge-bentuk metode-text">GROSIR</span></td>
+                          <td class="fefo-preview">-</td>
+                          <td><strong class="subtotal-jual-text">Rp 0</strong></td>
+                          <td><button type="button" class="btn btn-danger btn-sm"
+                              onclick="hapusBarisJual(this)">Hapus</button></td>
+                        </tr>
+                      </tbody>
+                    </table>
                   </div>
                 </div>
               </div>
 
-              <!-- Keranjang Item Batch Terjual -->
-              <div class="panel">
-                <div class="panel-header">
-                  <h3>Daftar Item Penjualan Per Batch</h3>
-                  <button type="button" class="btn btn-primary btn-sm" onclick="tambahBarisJual()">+ Tambah Item Batch</button>
+              <!-- KOLOM KANAN: RINGKASAN PEMBAYARAN -->
+              <div class="checkout-card">
+                <h3 style="font-size: 16px; margin-bottom: 14px; color: var(--primary);">Ringkasan Pembayaran</h3>
+
+                <div class="checkout-row">
+                  <span style="color: var(--text-muted);">Subtotal Kotor</span>
+                  <strong id="summary-subtotal">Rp 0</strong>
+                </div>
+                <div class="checkout-row">
+                  <span style="color: var(--text-muted);">Total Potongan Diskon</span>
+                  <strong id="summary-diskon" style="color: var(--danger);">- Rp 0</strong>
                 </div>
 
-                <div class="table-responsive">
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Produk & Kode Batch (Aktif)</th>
-                        <th>Metode Jual</th>
-                        <th>Kuantitas</th>
-                        <th>Harga Satuan</th>
-                        <th>Diskon Batch</th>
-                        <th>Subtotal</th>
-                        <th>Aksi</th>
-                      </tr>
-                    </thead>
-                    <tbody id="tbody-jual">
-                      <!-- Baris 1: Contoh item normal (Eceran) -->
-                      <tr>
-                        <td>
-                          <select class="form-control batch-select" onchange="ubahBatch(this)" required>
-                            <option value="1" data-eceran="38000" data-grosir="34000" data-mingrosir="5" data-stok="45.5" data-satuan="KG" data-diskon="0" selected>
-                              BCH-202612-001 | Apel Fuji Premium (Stok: 45.5 KG)
-                            </option>
-                            <option value="4" data-eceran="5000" data-grosir="4000" data-mingrosir="20" data-stok="18" data-satuan="IKAT" data-diskon="25">
-                              BCH-202612-004 | Bayam Hijau Organik (Stok: 18 IKAT | Diskon 25%)
-                            </option>
-                            <option value="7" data-eceran="165000" data-grosir="150000" data-mingrosir="3" data-stok="6" data-satuan="PACK" data-diskon="15">
-                              BCH-202612-007 | Parcel Buah Spesial (Stok: 6 PACK | Diskon 15%)
-                            </option>
-                          </select>
-                          <small class="info-min-grosir" style="color: var(--text-muted); font-size: 11px;">Min. Grosir: 5 KG</small>
-                        </td>
-                        <td>
-                          <select class="form-control metode-jual" onchange="hitungTotalJual()">
-                            <option value="ECERAN" selected>ECERAN</option>
-                            <option value="GROSIR">GROSIR</option>
-                          </select>
-                        </td>
-                        <td>
-                          <input type="number" step="0.01" min="0.1" class="form-control qty-jual" value="2" oninput="hitungTotalJual()" style="width: 85px;" required>
-                          <small class="peringatan-grosir" style="color: var(--danger); font-size: 11px; display: none;">Kurang dari min. grosir!</small>
-                        </td>
-                        <td class="harga-satuan-text">Rp 38.000</td>
-                        <td class="diskon-text">-</td>
-                        <td><strong class="subtotal-jual-text">Rp 76.000</strong></td>
-                        <td><button type="button" class="btn btn-danger btn-sm" onclick="hapusBarisJual(this)">Hapus</button></td>
-                      </tr>
-
-                      <!-- Baris 2: Contoh item dengan Diskon Batch Aktif -->
-                      <tr>
-                        <td>
-                          <select class="form-control batch-select" onchange="ubahBatch(this)" required>
-                            <option value="1" data-eceran="38000" data-grosir="34000" data-mingrosir="5" data-stok="45.5" data-satuan="KG" data-diskon="0">
-                              BCH-202612-001 | Apel Fuji Premium (Stok: 45.5 KG)
-                            </option>
-                            <option value="4" data-eceran="5000" data-grosir="4000" data-mingrosir="20" data-stok="18" data-satuan="IKAT" data-diskon="25" selected>
-                              BCH-202612-004 | Bayam Hijau Organik (Stok: 18 IKAT | Diskon 25%)
-                            </option>
-                            <option value="7" data-eceran="165000" data-grosir="150000" data-mingrosir="3" data-stok="6" data-satuan="PACK" data-diskon="15">
-                              BCH-202612-007 | Parcel Buah Spesial (Stok: 6 PACK | Diskon 15%)
-                            </option>
-                          </select>
-                          <small class="info-min-grosir" style="color: var(--text-muted); font-size: 11px;">Min. Grosir: 20 IKAT</small>
-                        </td>
-                        <td>
-                          <select class="form-control metode-jual" onchange="hitungTotalJual()">
-                            <option value="ECERAN" selected>ECERAN</option>
-                            <option value="GROSIR">GROSIR</option>
-                          </select>
-                        </td>
-                        <td>
-                          <input type="number" step="0.01" min="0.1" class="form-control qty-jual" value="4" oninput="hitungTotalJual()" style="width: 85px;" required>
-                          <small class="peringatan-grosir" style="color: var(--danger); font-size: 11px; display: none;">Kurang dari min. grosir!</small>
-                        </td>
-                        <td class="harga-satuan-text">Rp 5.000</td>
-                        <td class="diskon-text"><span class="discount-tag">25% (-Rp 5.000)</span></td>
-                        <td><strong class="subtotal-jual-text">Rp 15.000</strong></td>
-                        <td><button type="button" class="btn btn-danger btn-sm" onclick="hapusBarisJual(this)">Hapus</button></td>
-                      </tr>
-                    </tbody>
-                  </table>
+                <div class="checkout-total">
+                  <span>TOTAL BAYAR</span>
+                  <span id="summary-grand-total">Rp 0</span>
                 </div>
+
+                <div class="form-group">
+                  <label>Metode Pembayaran *</label>
+                  <select class="form-control" id="metode-pembayaran" name="metode_pembayaran"
+                    onchange="aturPembayaran()" required>
+                    <option value="TUNAI">TUNAI</option>
+                    <option value="QRIS">QRIS</option>
+                    <option value="TRANSFER">TRANSFER</option>
+                    <option value="DEBIT">DEBIT</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label>Jumlah Uang Dibayarkan (Rp) *</label>
+                  <input type="number" step="0.01" min="0" class="form-control" id="input-total-bayar" value="120000"
+                    style="font-size: 16px; font-weight: 700;" required>
+                </div>
+
+                <div id="box-kembalian" class="kembalian-box">
+                  <span id="label-kembalian">Uang Kembalian:</span>
+                  <strong id="nilai-kembalian">Rp 0</strong>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block"
+                  style="margin-top: 18px; padding: 13px; font-size: 15px;">
+                  Checkout via sp_checkout_penjualan
+                </button>
               </div>
+
             </div>
+          </form>
+        </section>
 
-            <!-- KOLOM KANAN: RINGKASAN PEMBAYARAN -->
-            <div class="checkout-card">
-              <h3 style="font-size: 16px; margin-bottom: 14px; color: var(--primary);">Ringkasan Pembayaran</h3>
-
-              <div class="checkout-row">
-                <span style="color: var(--text-muted);">Subtotal Kotor</span>
-                <strong id="summary-subtotal">Rp 96.000</strong>
-              </div>
-              <div class="checkout-row">
-                <span style="color: var(--text-muted);">Total Potongan Diskon</span>
-                <strong id="summary-diskon" style="color: var(--danger);">- Rp 5.000</strong>
-              </div>
-
-              <div class="checkout-total">
-                <span>TOTAL BAYAR</span>
-                <span id="summary-grand-total">Rp 91.000</span>
-              </div>
-
-              <div class="form-group">
-                <label>Metode Pembayaran *</label>
-                <select class="form-control" id="metode-pembayaran" name="metode_pembayaran" onchange="aturPembayaran()" required>
+        <!-- =========================================================
+           TAB 2: RIWAYAT PENJUALAN (Immutable)
+           ========================================================= -->
+        <section id="tab-riwayat-jual" class="tab-content">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Riwayat Transaksi Penjualan (Immutable)</h3>
+              <button type="button" class="btn btn-primary" onclick="switchTab('tab-transaksi-jual')">+ Transaksi Kasir
+                Baru</button>
+            </div>
+            <div class="table-toolbar">
+              <div class="search-box">
+                <input type="text" class="search-input" placeholder="Cari ID penjualan atau pelanggan...">
+                <input type="date" class="filter-select">
+                <select class="filter-select">
+                  <option value="">Semua Metode Pembayaran</option>
                   <option value="TUNAI">TUNAI</option>
                   <option value="QRIS">QRIS</option>
                   <option value="TRANSFER">TRANSFER</option>
                   <option value="DEBIT">DEBIT</option>
                 </select>
               </div>
-
-              <div class="form-group">
-                <label>Jumlah Uang Dibayarkan (Rp) *</label>
-                <input type="number" class="form-control" id="input-total-bayar" value="100000" oninput="hitungKembalian()" style="font-size: 16px; font-weight: 700;" required>
-              </div>
-
-              <div id="box-kembalian" class="kembalian-box">
-                <span id="label-kembalian">Uang Kembalian:</span>
-                <strong id="nilai-kembalian">Rp 9.000</strong>
-              </div>
-
-              <button type="submit" class="btn btn-primary btn-block" style="margin-top: 18px; padding: 13px; font-size: 15px;">
-                Simpan & Selesaikan Transaksi
-              </button>
             </div>
-
-          </div>
-        </form>
-      </section>
-
-      <!-- =========================================================
-           TAB 2: RIWAYAT PENJUALAN
-           ========================================================= -->
-      <section id="tab-riwayat-jual" class="tab-content">
-        <div class="panel">
-          <div class="panel-header">
-            <h3>Riwayat Transaksi Penjualan</h3>
-            <button class="btn btn-primary" onclick="switchTab('tab-transaksi-jual')">+ Transaksi Kasir Baru</button>
-          </div>
-          <div class="table-toolbar">
-            <div class="search-box">
-              <input type="text" class="search-input" placeholder="Cari ID penjualan atau nama pelanggan...">
-              <input type="date" class="filter-select" value="2026-12-14">
-              <select class="filter-select">
-                <option value="">Semua Metode Pembayaran</option>
-                <option value="TUNAI">TUNAI</option>
-                <option value="QRIS">QRIS</option>
-                <option value="TRANSFER">TRANSFER</option>
-                <option value="DEBIT">DEBIT</option>
-              </select>
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID Penjualan</th>
+                    <th>Tanggal</th>
+                    <th>Pelanggan</th>
+                    <th>Kasir</th>
+                    <th>Pembayaran</th>
+                    <th>Total Penjualan</th>
+                    <th>Dibayar</th>
+                    <th>Kembalian</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="9" style="text-align: center; color: var(--text-muted);">
+                      Belum ada transaksi penjualan pada seed awal (2026-12-20). Jalankan checkout POS atau
+                      <code>sp_checkout_penjualan</code>.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr>
-                  <th>ID Penjualan</th>
-                  <th>Tanggal</th>
-                  <th>Pelanggan</th>
-                  <th>Kasir</th>
-                  <th>Pembayaran</th>
-                  <th>Total Penjualan</th>
-                  <th>Dibayar</th>
-                  <th>Kembalian</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>#PJ-2026-089</strong></td>
-                  <td>14 Des 2026</td>
-                  <td>Restoran Sehat Alami</td>
-                  <td>Rina Marlina</td>
-                  <td><span class="badge badge-bentuk">TRANSFER</span></td>
-                  <td><strong>Rp 680.000</strong></td>
-                  <td>Rp 680.000</td>
-                  <td>Rp 0</td>
-                  <td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-detail-jual')">Rincian</button></td>
-                </tr>
-                <tr>
-                  <td><strong>#PJ-2026-088</strong></td>
-                  <td>14 Des 2026</td>
-                  <td>Umum / Non-Member</td>
-                  <td>Rina Marlina</td>
-                  <td><span class="badge badge-aktif">TUNAI</span></td>
-                  <td><strong>Rp 91.000</strong></td>
-                  <td>Rp 100.000</td>
-                  <td>Rp 9.000</td>
-                  <td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-detail-jual')">Rincian</button></td>
-                </tr>
-                <tr>
-                  <td><strong>#PJ-2026-087</strong></td>
-                  <td>14 Des 2026</td>
-                  <td>Siti Aminah (Grosir Pasar)</td>
-                  <td>Budi Santoso</td>
-                  <td><span class="badge badge-warning">QRIS</span></td>
-                  <td><strong>Rp 450.000</strong></td>
-                  <td>Rp 450.000</td>
-                  <td>Rp 0</td>
-                  <td><button class="btn btn-secondary btn-sm" onclick="openModal('modal-detail-jual')">Rincian</button></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <div id="modal-detail-jual" class="modal-overlay"
+    onclick="if (event.target === this) closeModal('modal-detail-jual')">
+    <div class="modal-box" style="max-width: 740px;">
+      <div class="modal-header">
+        <h3 id="modal-detail-jual-title">Rincian Struk Penjualan</h3>
+        <button type="button" class="modal-close" onclick="closeModal('modal-detail-jual')">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p id="modal-detail-jual-meta" style="font-size: 13px; margin-bottom: 12px; color: var(--text-muted);"></p>
+        <div class="table-responsive">
+          <table>
+            <thead>
+              <tr>
+                <th>Produk</th>
+                <th>Kode Batch</th>
+                <th>Qty</th>
+                <th>Harga Satuan</th>
+                <th>Diskon</th>
+                <th>Subtotal</th>
+              </tr>
+            </thead>
+            <tbody id="tbody-detail-jual"></tbody>
+          </table>
         </div>
-      </section>
-
-    </main>
-  </div>
-</div>
-
-<!-- MODAL RINCIAN PENJUALAN -->
-<div id="modal-detail-jual" class="modal-overlay">
-  <div class="modal-box" style="max-width: 680px;">
-    <div class="modal-header">
-      <h3>Rincian Struk Penjualan #PJ-2026-088</h3>
-      <button class="modal-close" onclick="closeModal('modal-detail-jual')">&times;</button>
-    </div>
-    <div class="modal-body">
-      <p style="font-size: 13px; margin-bottom: 12px;">
-        <strong>Pelanggan:</strong> Umum &bull; <strong>Kasir:</strong> Rina Marlina &bull; <strong>Metode:</strong> TUNAI
-      </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Kode Batch</th>
-            <th>Produk</th>
-            <th>Metode</th>
-            <th>Qty</th>
-            <th>Harga Satuan</th>
-            <th>Diskon</th>
-            <th>Subtotal</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>BCH-202612-001</strong></td>
-            <td>Apel Fuji Premium</td>
-            <td>ECERAN</td>
-            <td>2 KG</td>
-            <td>Rp 38.000</td>
-            <td>Rp 0</td>
-            <td>Rp 76.000</td>
-          </tr>
-          <tr>
-            <td><strong>BCH-202612-004</strong></td>
-            <td>Bayam Hijau Organik</td>
-            <td>ECERAN</td>
-            <td>4 IKAT</td>
-            <td>Rp 5.000</td>
-            <td>Rp 5.000</td>
-            <td>Rp 15.000</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" onclick="closeModal('modal-detail-jual')">Tutup</button>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="closeModal('modal-detail-jual')">Tutup</button>
+      </div>
     </div>
   </div>
-</div>
 
-<!-- SCRIPT NAVIGASI TAB & KALKULASI KASIR -->
-<script>
-  let currentGrandTotal = 91000;
+  <script src="/app.js"></script>
+  <script>
+    const batchesSeed = {
+      1: [
+        { kode: 'BTH-APL-001', sisa: 1.50, diskon: 20.00 },
+        { kode: 'BTH-APL-002', sisa: 5.00, diskon: 0.00 }
+      ],
+      5: [
+        { kode: 'BTH-JRK-001', sisa: 8.00, diskon: 0.00 },
+        { kode: 'BTH-JRK-002', sisa: 3.00, diskon: 0.00 }
+      ],
+      4: [
+        { kode: 'BTH-BYM-001', sisa: 20.00, diskon: 15.00 }
+      ],
+      3: [
+        { kode: 'BTH-PRC-001', sisa: 2.00, diskon: 0.00 }
+      ]
+    };
 
-  function switchTab(tabId, event) {
-    if (event) event.preventDefault();
-    
-    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-    
-    const targetBtn = document.querySelector(`.tab-btn[data-target="${tabId}"]`);
-    const targetContent = document.getElementById(tabId);
-    
-    if (targetBtn && targetContent) {
-      targetBtn.classList.add('active');
-      targetContent.classList.add('active');
-    }
+    let produkCatalog = [];
+    let pelangganCatalog = [];
+    let currentUser = null;
+    let currentGrandTotal = 0;
+    let fefoTimer = null;
+    let riwayatPenjualan = [];
 
-    document.querySelectorAll('.sidebar-menu a').forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') && link.getAttribute('href').includes(tabId)) {
-        link.classList.add('active');
+    function switchTab(tabId, event) {
+      if (event) event.preventDefault();
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      const btn = document.querySelector(`.tab-btn[data-target="${tabId}"]`);
+      const sec = document.getElementById(tabId);
+      if (btn && sec) {
+        btn.classList.add('active');
+        sec.classList.add('active');
       }
-    });
-
-    const newUrl = `${window.location.pathname}?tab=${tabId}`;
-    window.history.replaceState(null, '', newUrl);
-  }
-
-  function openModal(modalId) {
-    document.getElementById(modalId).classList.add('show');
-  }
-
-  function closeModal(modalId) {
-    document.getElementById(modalId).classList.remove('show');
-  }
-
-  window.onclick = function(event) {
-    if (event.target.classList.contains('modal-overlay')) {
-      event.target.classList.remove('show');
+      document.querySelectorAll('.sidebar-menu a').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') && link.getAttribute('href').includes(tabId)) link.classList.add('active');
+      });
+      window.history.replaceState(null, '', `${window.location.pathname}?tab=${tabId}`);
+      if (tabId === 'tab-riwayat-jual') loadRiwayatPenjualan();
     }
-  }
 
-  function ubahBatch(selectEl) {
-    const opt = selectEl.options[selectEl.selectedIndex];
-    const row = selectEl.closest('tr');
-    const minGrosir = opt.getAttribute('data-mingrosir');
-    const satuan = opt.getAttribute('data-satuan');
-    row.querySelector('.info-min-grosir').textContent = `Min. Grosir: ${minGrosir} ${satuan}`;
-    hitungTotalJual();
-  }
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
 
-  function hitungTotalJual() {
-    let subtotalKotor = 0;
-    let totalDiskon = 0;
+    function getCatalogFallbackFromSelect() {
+      const sel = document.querySelector('#tbody-jual .produk-select');
+      if (!sel) return [];
+      return Array.from(sel.options).map(opt => ({
+        id_produk: Number(opt.value),
+        nama_produk: opt.textContent.replace(/\s*\(Stok:.*\)$/, '').trim(),
+        satuan_dasar: opt.dataset.satuan || 'KG',
+        total_stok: Number(opt.dataset.stok || 0),
+        harga_eceran: Number(opt.dataset.eceran || 0),
+        harga_grosir: Number(opt.dataset.grosir || 0),
+        min_qty_grosir: Number(opt.dataset.mingrosir || 0),
+      }));
+    }
 
-    document.querySelectorAll('#tbody-jual tr').forEach(row => {
-      const select = row.querySelector('.batch-select');
-      const opt = select.options[select.selectedIndex];
-      const metode = row.querySelector('.metode-jual').value;
-      const qty = parseFloat(row.querySelector('.qty-jual').value) || 0;
+    function buildProdukOptionsHtml(selectedId) {
+      const list = produkCatalog.length ? produkCatalog : getCatalogFallbackFromSelect();
+      return list.map(p => {
+        const id = Number(p.id_produk);
+        const stok = Number(p.total_stok_layak_jual ?? p.total_stok ?? p.stok_layak_jual ?? 0);
+        const satuan = p.satuan_dasar || 'KG';
+        const eceran = Number(p.harga_eceran ?? 0);
+        const grosir = Number(p.harga_grosir ?? eceran);
+        const minGrosir = Number(p.min_qty_grosir ?? 0);
+        const selected = Number(selectedId) === id ? 'selected' : '';
+        return `<option value="${id}" data-satuan="${escapeHtml(satuan)}" data-stok="${stok}" data-eceran="${eceran}" data-grosir="${grosir}" data-mingrosir="${minGrosir}" ${selected}>${escapeHtml(p.nama_produk)} (Stok: ${stok.toFixed(2)} ${escapeHtml(satuan)})</option>`;
+      }).join('');
+    }
 
-      const hargaEceran = parseFloat(opt.getAttribute('data-eceran')) || 0;
-      const hargaGrosir = parseFloat(opt.getAttribute('data-grosir')) || 0;
-      const minGrosir = parseFloat(opt.getAttribute('data-mingrosir')) || 0;
-      const persenDiskon = parseFloat(opt.getAttribute('data-diskon')) || 0;
+    function renderPelangganSelect() {
+      const sel = document.querySelector('select[name="id_pelanggan"]');
+      if (!sel || !pelangganCatalog.length) return;
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">-- Umum / Tanpa Pelanggan --</option>` +
+        pelangganCatalog.map(pl => `<option value="${pl.id_pelanggan}">${escapeHtml(pl.nama_pelanggan)}</option>`).join('');
+      if (prev) sel.value = prev;
+    }
 
-      // Validasi minimal kuantitas grosir
-      const warnEl = row.querySelector('.peringatan-grosir');
-      if (metode === 'GROSIR' && qty < minGrosir) {
-        warnEl.style.display = 'block';
+    function applySessionUI(user) {
+      currentUser = user;
+      const roleEl = document.querySelector('.topbar .role-badge');
+      const nameEl = document.querySelector('.topbar .user-name');
+      const logoutBtn = document.querySelector('.topbar .btn-logout');
+      const kasirInput = document.querySelector('input[readonly]');
+      if (roleEl) roleEl.textContent = `ROLE: ${user.role}`;
+      if (nameEl) nameEl.textContent = `${user.nama_pengguna} (${user.username})`;
+      if (kasirInput) kasirInput.value = `${user.nama_pengguna} (${user.username})`;
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          FreshTrack.logout();
+        });
+      }
+    }
+
+    async function refreshMasterData() {
+      const [stokRes, pelRes] = await Promise.allSettled([
+        FreshTrack.api('/api/stok-produk'),
+        FreshTrack.api('/api/master/pelanggan'),
+      ]);
+      if (stokRes.status === 'fulfilled' && Array.isArray(stokRes.value) && stokRes.value.length) {
+        produkCatalog = stokRes.value;
+        document.querySelectorAll('#tbody-jual .produk-select').forEach(sel => {
+          sel.innerHTML = buildProdukOptionsHtml(sel.value);
+        });
+      }
+      if (pelRes.status === 'fulfilled' && Array.isArray(pelRes.value)) {
+        pelangganCatalog = pelRes.value;
+        renderPelangganSelect();
+      }
+    }
+
+    function getTanggalAcuanDate() {
+      const raw = document.querySelector('input[name="tanggal_penjualan"]')?.value || '';
+      if (raw) return raw.slice(0, 10);
+      return new Date().toLocaleDateString('en-CA');
+    }
+
+    function renderFefoFromRows(row, rows, satuan, hargaSatuanFallback) {
+      let kotorBaris = 0;
+      let diskonBaris = 0;
+      let netBaris = 0;
+      const parts = [];
+
+      for (const r of (rows || [])) {
+        const ambil = Number(r.qty_teralokasi ?? r.qty_diambil ?? 0);
+        if (ambil <= 0) continue;
+
+        const harga = Number(r.harga_satuan ?? hargaSatuanFallback ?? 0);
+        const kotorBatch = ambil * harga;
+
+        const hasNominalUnit = r.nominal_diskon_unit !== undefined && r.nominal_diskon_unit !== null;
+        const diskonBatch = hasNominalUnit
+          ? ambil * Number(r.nominal_diskon_unit)
+          : kotorBatch * (Number(r.persen_diskon ?? 0) / 100);
+
+        const hasNet = r.subtotal_net !== undefined && r.subtotal_net !== null && r.subtotal_net !== '';
+        const net = hasNet ? Number(r.subtotal_net) : Math.max(0, kotorBatch - diskonBatch);
+
+        let diskonPct = Number(r.persen_diskon ?? 0);
+        const diskonAktual = hasNet ? Math.max(0, kotorBatch - net) : diskonBatch;
+        if (diskonPct <= 0 && kotorBatch > 0 && diskonAktual > 0) {
+          diskonPct = (diskonAktual / kotorBatch) * 100;
+        }
+
+        kotorBaris += kotorBatch;
+        diskonBaris += diskonAktual;
+        netBaris += net;
+
+        const kode = r.kode_batch ?? r.id_batch ?? '-';
+        parts.push(
+          `<div><strong>${escapeHtml(kode)}</strong>: ${ambil.toFixed(2)} ${escapeHtml(satuan)}` +
+          (diskonPct > 0 ? ` <span class="discount-tag">-${diskonPct.toFixed(2)}%</span>` : '') +
+          `</div>`
+        );
+      }
+
+      row.dataset.kotor = String(kotorBaris);
+      row.dataset.diskon = String(diskonBaris);
+      const previewEl = row.querySelector('.fefo-preview');
+      const subtotalEl = row.querySelector('.subtotal-jual-text');
+      if (previewEl) previewEl.innerHTML = parts.join('') || '-';
+      if (subtotalEl) subtotalEl.textContent = 'Rp ' + Math.round(netBaris).toLocaleString('id-ID');
+      recalcSummaryFromRows();
+    }
+
+    function recalcSummaryFromRows() {
+      let subtotalKotor = 0;
+      let totalDiskon = 0;
+      let adaItemTidakValid = false;
+
+      document.querySelectorAll('#tbody-jual tr').forEach(row => {
+        const sel = row.querySelector('.produk-select');
+        const opt = sel?.options[sel.selectedIndex];
+        const idProduk = Number(opt?.value || 0);
+        const qty = parseFloat(row.querySelector('.qty-jual')?.value) || 0;
+        const stok = parseFloat(opt?.dataset.stok) || 0;
+
+        if (idProduk <= 0 || qty <= 0 || qty > stok) {
+          adaItemTidakValid = true;
+        }
+
+        const kotor = parseFloat(row.dataset.kotor) || 0;
+        const diskon = parseFloat(row.dataset.diskon) || 0;
+        subtotalKotor += kotor;
+        totalDiskon += diskon;
+      });
+
+      const checkoutBtn = document.querySelector('.checkout-card button[type="submit"]');
+      if (checkoutBtn) checkoutBtn.disabled = adaItemTidakValid;
+
+      currentGrandTotal = Math.max(0, Math.round(subtotalKotor - totalDiskon));
+      document.getElementById('summary-subtotal').textContent = 'Rp ' + Math.round(subtotalKotor).toLocaleString('id-ID');
+      document.getElementById('summary-diskon').textContent = '- Rp ' + Math.round(totalDiskon).toLocaleString('id-ID');
+      document.getElementById('summary-grand-total').textContent = 'Rp ' + currentGrandTotal.toLocaleString('id-ID');
+      aturPembayaran();
+    }
+
+    let fefoSeq = 0;
+
+    async function syncRowFefoApi(row, idProduk, qty, satuan, hargaSatuan) {
+      if (!row || !row.isConnected) return;
+      const seq = ++fefoSeq;
+      row.dataset.fefoSeq = String(seq);
+
+      const tgl = getTanggalAcuanDate();
+      const qs = new URLSearchParams({
+        id_produk: String(idProduk),
+        kuantitas: String(qty),
+        tanggal_acuan: tgl,
+      });
+
+      try {
+        const res = await FreshTrack.api(`/api/kasir/preview-fefo?${qs.toString()}`, {
+          cache: 'no-store',
+        });
+        if (!row.isConnected || row.dataset.fefoSeq !== String(seq)) return;
+        if (Array.isArray(res)) {
+          renderFefoFromRows(row, res, satuan, hargaSatuan);
+        }
+      } catch (err) {
+        console.warn('Preview FEFO API gagal:', err);
+      }
+    }
+
+
+    function hitungTotalJual() {
+      let stokValidSemua = true;
+      const pendingApi = [];
+
+      document.querySelectorAll('#tbody-jual tr').forEach(row => {
+        const sel = row.querySelector('.produk-select');
+        const opt = sel.options[sel.selectedIndex];
+        const idProduk = Number(opt.value);
+        const qty = parseFloat(row.querySelector('.qty-jual').value) || 0;
+        const stok = parseFloat(opt.dataset.stok) || 0;
+        const satuan = opt.dataset.satuan || 'KG';
+        const eceran = parseFloat(opt.dataset.eceran) || 0;
+        const grosir = parseFloat(opt.dataset.grosir) || 0;
+        const minGrosir = parseFloat(opt.dataset.mingrosir) || 0;
+
+        row.querySelector('.info-grosir').textContent = `Min. Grosir: ${minGrosir.toFixed(2)} ${satuan}`;
+
+        const warnStok = row.querySelector('.peringatan-stok');
+        if (qty > stok) {
+          warnStok.style.display = 'block';
+          stokValidSemua = false;
+        } else {
+          warnStok.style.display = 'none';
+        }
+
+        const metode = qty >= minGrosir ? 'GROSIR' : 'ECERAN';
+        const hargaSatuan = metode === 'GROSIR' ? grosir : eceran;
+        const badgeEl = row.querySelector('.metode-text');
+        badgeEl.textContent = metode;
+        badgeEl.className = `badge ${metode === 'GROSIR' ? 'badge-aktif' : 'badge-bentuk'} metode-text`;
+
+        // Kalkulasi instan via seed lokal dulu
+        let sisaButuh = qty;
+        const localRows = [];
+        for (const b of (batchesSeed[idProduk] || [])) {
+          if (sisaButuh <= 0) break;
+          const ambil = Math.min(b.sisa, sisaButuh);
+          if (ambil > 0) {
+            localRows.push({ kode_batch: b.kode, qty_diambil: ambil, persen_diskon: b.diskon });
+            sisaButuh -= ambil;
+          }
+        }
+        renderFefoFromRows(row, localRows, satuan, hargaSatuan);
+
+        if (qty > 0 && idProduk > 0) {
+          pendingApi.push(syncRowFefoApi(row, idProduk, qty, satuan, hargaSatuan));
+        }
+      });
+
+      document.querySelector('.checkout-card button[type="submit"]').disabled = !stokValidSemua;
+      clearTimeout(fefoTimer);
+      if (pendingApi.length) {
+        fefoTimer = setTimeout(() => Promise.allSettled(pendingApi), 180);
+      }
+    }
+
+    let lastTunaiValue = null;
+
+    function aturPembayaran() {
+      const metodeEl = document.getElementById('metode-pembayaran');
+      const inputBayar = document.getElementById('input-total-bayar');
+      if (!metodeEl || !inputBayar) return;
+
+      if (metodeEl.value === 'TUNAI') {
+        inputBayar.readOnly = false;
+        if (lastTunaiValue !== null) inputBayar.value = lastTunaiValue;
       } else {
-        warnEl.style.display = 'none';
+        if (!inputBayar.readOnly) lastTunaiValue = inputBayar.value;
+        inputBayar.value = String(currentGrandTotal);
+        inputBayar.readOnly = true;
+      }
+      hitungKembalian();
+    }
+
+    function hitungKembalian() {
+      const dibayar = parseFloat(document.getElementById('input-total-bayar').value) || 0;
+      const selisih = dibayar - currentGrandTotal;
+      const box = document.getElementById('box-kembalian');
+      const label = document.getElementById('label-kembalian');
+      const nilai = document.getElementById('nilai-kembalian');
+
+      if (selisih >= 0) {
+        box.classList.remove('kurang');
+        label.textContent = 'Uang Kembalian:';
+        nilai.textContent = 'Rp ' + Math.round(selisih).toLocaleString('id-ID');
+      } else {
+        box.classList.add('kurang');
+        label.textContent = 'Pembayaran Kurang:';
+        nilai.textContent = 'Rp ' + Math.round(Math.abs(selisih)).toLocaleString('id-ID');
+      }
+    }
+
+    function tambahBarisJual() {
+      const firstRow = document.querySelector('#tbody-jual tr');
+      const clone = firstRow.cloneNode(true);
+      clone.querySelector('.qty-jual').value = '1.00';
+      clone.querySelector('.produk-select').setAttribute('onchange', 'hitungTotalJual()');
+      clone.querySelector('.qty-jual').setAttribute('oninput', 'hitungTotalJual()');
+      document.getElementById('tbody-jual').appendChild(clone);
+      hitungTotalJual();
+    }
+
+    function hapusBarisJual(btn) {
+      const tbody = document.getElementById('tbody-jual');
+      if (tbody.rows.length > 1) {
+        btn.closest('tr').remove();
+        hitungTotalJual();
+      } else {
+        alert('Minimal harus ada 1 item dalam keranjang.');
+      }
+    }
+
+    function renderRiwayatTable() {
+      const tbody = document.querySelector('#tab-riwayat-jual tbody');
+      if (!tbody) return;
+      const q = (document.querySelector('#tab-riwayat-jual .search-input')?.value || '').trim().toLowerCase();
+      const tgl = document.querySelector('#tab-riwayat-jual input[type="date"]')?.value || '';
+      const metode = document.querySelector('#tab-riwayat-jual .table-toolbar select')?.value || '';
+
+      const filtered = riwayatPenjualan.filter(r => {
+        const idMatch = String(r.id_penjualan ?? '').toLowerCase().includes(q);
+        const pelMatch = String(r.nama_pelanggan ?? 'Umum').toLowerCase().includes(q);
+        const tglMatch = !tgl || String(r.tanggal_penjualan ?? '').startsWith(tgl);
+        const metMatch = !metode || String(r.metode_pembayaran ?? '').toUpperCase() === metode;
+        return (!q || idMatch || pelMatch) && tglMatch && metMatch;
+      });
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="9" style="text-align: center; color: var(--text-muted);">Belum ada transaksi penjualan yang cocok dengan filter.</td></tr>`;
+        return;
       }
 
-      const hargaSatuan = (metode === 'GROSIR') ? hargaGrosir : hargaEceran;
-      const kotorBaris = hargaSatuan * qty;
-      const diskonBaris = kotorBaris * (persenDiskon / 100);
-      const bersihBaris = kotorBaris - diskonBaris;
+      tbody.innerHTML = filtered.map(r => `
+      <tr>
+        <td>#${escapeHtml(r.id_penjualan)}</td>
+        <td>${escapeHtml(formatTanggalJual(r.tanggal_penjualan))}</td>
+        <td>${escapeHtml(r.nama_pelanggan || 'Umum')}</td>
 
-      subtotalKotor += kotorBaris;
-      totalDiskon += diskonBaris;
+        <td>${escapeHtml(r.nama_kasir || r.username || '-')}</td>
+        <td><span class="badge badge-bentuk">${escapeHtml(r.metode_pembayaran)}</span></td>
+        <td><strong>${FreshTrack.formatRupiah(r.total_penjualan)}</strong></td>
+        <td>${FreshTrack.formatRupiah(r.total_bayar)}</td>
+        <td>${FreshTrack.formatRupiah(r.kembalian)}</td>
+        <td>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="bukaDetailPenjualan(${Number(r.id_penjualan)})">
+            Lihat Detail
+          </button>
+        </td>
+      </tr>
+    `).join('');
+    }
 
-      row.querySelector('.harga-satuan-text').textContent = 'Rp ' + hargaSatuan.toLocaleString('id-ID');
-      row.querySelector('.diskon-text').innerHTML = persenDiskon > 0
-        ? `<span class="discount-tag">${persenDiskon}% (-Rp ${diskonBaris.toLocaleString('id-ID')})</span>`
-        : '-';
-      row.querySelector('.subtotal-jual-text').textContent = 'Rp ' + bersihBaris.toLocaleString('id-ID');
+    async function loadRiwayatPenjualan() {
+      try {
+        const rows = await FreshTrack.api('/api/kasir/riwayat-penjualan');
+        if (Array.isArray(rows)) {
+          riwayatPenjualan = rows.map(r => ({
+            ...r,
+            total_penjualan: r.total_penjualan ?? 0,
+            total_bayar: r.total_bayar ?? 0,
+            kembalian: r.kembalian ?? 0,
+          }));
+          renderRiwayatTable();
+        }
+      } catch (_) {
+        // Biarkan pesan kosong bawaan bila endpoint belum mengembalikan data
+      }
+    }
+
+    async function prosesSimpanPenjualan(e) {
+      e.preventDefault();
+      const dibayar = parseFloat(document.getElementById('input-total-bayar').value) || 0;
+      if (dibayar < currentGrandTotal) {
+        alert('Gagal: Pembayaran kurang. Transaksi kasir wajib lunas saat itu juga.');
+        return;
+      }
+
+      const items = Array.from(document.querySelectorAll('#tbody-jual tr')).map(row => ({
+        id_produk: Number(row.querySelector('.produk-select').value),
+        kuantitas: Number(row.querySelector('.qty-jual').value),
+      }));
+
+      const form = e.target;
+      const payload = {
+        id_pelanggan: form.querySelector('select[name="id_pelanggan"]')?.value || null,
+        metode_pembayaran: document.getElementById('metode-pembayaran').value,
+        total_bayar: dibayar,
+        tanggal_penjualan: form.querySelector('input[name="tanggal_penjualan"]')?.value || null,
+        items,
+      };
+
+      try {
+        const res = await FreshTrack.api('/api/checkout', {
+          method: 'POST',
+          body: JSON.stringify(payload),
+        });
+        alert(
+          `Checkout Berhasil (#${res.id_penjualan})\n` +
+          `Total: ${FreshTrack.formatRupiah(res.total_penjualan)}\n` +
+          `Kembalian: ${FreshTrack.formatRupiah(res.kembalian)}`
+        );
+        resetKeranjangSetelahCheckout();
+        await refreshMasterData();
+        await loadRiwayatPenjualan();
+        hitungTotalJual();
+      } catch (err) {
+        alert(`Gagal checkout: ${err.message}`);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const tab = new URLSearchParams(window.location.search).get('tab');
+      if (tab && document.getElementById(tab)) switchTab(tab);
+
+      document.querySelector('#tab-riwayat-jual .search-input')?.addEventListener('input', renderRiwayatTable);
+      document.querySelector('#tab-riwayat-jual input[type="date"]')?.addEventListener('change', renderRiwayatTable);
+      document.querySelector('#tab-riwayat-jual .table-toolbar select')?.addEventListener('change', renderRiwayatTable);
+
+      const user = await FreshTrack.requireSession(['ADMIN', 'KASIR']);
+      if (!user) return;
+      applySessionUI(user);
+      await refreshMasterData();
+      hitungTotalJual();
+      if (tab === 'tab-riwayat-jual') await loadRiwayatPenjualan();
+
+      document.getElementById('input-total-bayar')?.addEventListener('input', (e) => {
+        if (document.getElementById('metode-pembayaran')?.value === 'TUNAI') {
+          lastTunaiValue = e.target.value;
+        }
+        hitungKembalian();
+      });
     });
 
-    currentGrandTotal = subtotalKotor - totalDiskon;
-    document.getElementById('summary-subtotal').textContent = 'Rp ' + subtotalKotor.toLocaleString('id-ID');
-    document.getElementById('summary-diskon').textContent = '- Rp ' + totalDiskon.toLocaleString('id-ID');
-    document.getElementById('summary-grand-total').textContent = 'Rp ' + currentGrandTotal.toLocaleString('id-ID');
-
-    aturPembayaran();
-  }
-
-  function aturPembayaran() {
-    const metode = document.getElementById('metode-pembayaran').value;
-    const inputBayar = document.getElementById('input-total-bayar');
-    if (metode !== 'TUNAI') {
-      inputBayar.value = currentGrandTotal;
+    function openModal(id) {
+      document.getElementById(id)?.classList.add('show');
     }
-    hitungKembalian();
-  }
 
-  function hitungKembalian() {
-    const dibayar = parseFloat(document.getElementById('input-total-bayar').value) || 0;
-    const selisih = dibayar - currentGrandTotal;
-    const box = document.getElementById('box-kembalian');
-    const label = document.getElementById('label-kembalian');
-    const nilai = document.getElementById('nilai-kembalian');
-
-    if (selisih >= 0) {
-      box.classList.remove('kurang');
-      label.textContent = 'Uang Kembalian:';
-      nilai.textContent = 'Rp ' + selisih.toLocaleString('id-ID');
-    } else {
-      box.classList.add('kurang');
-      label.textContent = 'Pembayaran Kurang:';
-      nilai.textContent = 'Rp ' + Math.abs(selisih).toLocaleString('id-ID');
+    function closeModal(id) {
+      document.getElementById(id)?.classList.remove('show');
     }
-  }
 
-  function tambahBarisJual() {
-    const tbody = document.getElementById('tbody-jual');
-    const tr = document.createElement('tr');
-    tr.innerHTML = `
-      <td>
-        <select class="form-control batch-select" onchange="ubahBatch(this)" required>
-          <option value="7" data-eceran="165000" data-grosir="150000" data-mingrosir="3" data-stok="6" data-satuan="PACK" data-diskon="15" selected>
-            BCH-202612-007 | Parcel Buah Spesial (Stok: 6 PACK | Diskon 15%)
-          </option>
-          <option value="1" data-eceran="38000" data-grosir="34000" data-mingrosir="5" data-stok="45.5" data-satuan="KG" data-diskon="0">
-            BCH-202612-001 | Apel Fuji Premium (Stok: 45.5 KG)
-          </option>
-          <option value="4" data-eceran="5000" data-grosir="4000" data-mingrosir="20" data-stok="18" data-satuan="IKAT" data-diskon="25">
-            BCH-202612-004 | Bayam Hijau Organik (Stok: 18 IKAT | Diskon 25%)
-          </option>
-        </select>
-        <small class="info-min-grosir" style="color: var(--text-muted); font-size: 11px;">Min. Grosir: 3 PACK</small>
-      </td>
-      <td>
-        <select class="form-control metode-jual" onchange="hitungTotalJual()">
-          <option value="ECERAN" selected>ECERAN</option>
-          <option value="GROSIR">GROSIR</option>
-        </select>
-      </td>
-      <td>
-        <input type="number" step="0.01" min="0.1" class="form-control qty-jual" value="1" oninput="hitungTotalJual()" style="width: 85px;" required>
-        <small class="peringatan-grosir" style="color: var(--danger); font-size: 11px; display: none;">Kurang dari min. grosir!</small>
-      </td>
-      <td class="harga-satuan-text">Rp 165.000</td>
-      <td class="diskon-text"><span class="discount-tag">15% (-Rp 24.750)</span></td>
-      <td><strong class="subtotal-jual-text">Rp 140.250</strong></td>
-      <td><button type="button" class="btn btn-danger btn-sm" onclick="hapusBarisJual(this)">Hapus</button></td>
-    `;
-    tbody.appendChild(tr);
-    hitungTotalJual();
-  }
-
-  function hapusBarisJual(btn) {
-    const tbody = document.getElementById('tbody-jual');
-    if (tbody.rows.length > 1) {
-      btn.closest('tr').remove();
-      hitungTotalJual();
-    } else {
-      alert('Minimal harus ada 1 item dalam transaksi penjualan.');
+    function formatTanggalJual(val) {
+      if (!val) return '-';
+      return String(val).replace('T', ' ').slice(0, 19);
     }
-  }
 
-  function prosesSimpanPenjualan(e) {
-    e.preventDefault();
-    const dibayar = parseFloat(document.getElementById('input-total-bayar').value) || 0;
-    if (dibayar < currentGrandTotal) {
-      alert('Gagal: Jumlah pembayaran kurang dari total transaksi!');
-      return;
-    }
-    alert('Simulasi Berhasil: Transaksi penjualan tersimpan & stok batch otomatis berkurang!');
-  }
+    async function bukaDetailPenjualan(idPenjualan) {
+      const titleEl = document.getElementById('modal-detail-jual-title');
+      const metaEl = document.getElementById('modal-detail-jual-meta');
+      const tbody = document.getElementById('tbody-detail-jual');
 
-  window.addEventListener('DOMContentLoaded', () => {
-    const params = new URLSearchParams(window.location.search);
-    const activeTab = params.get('tab');
-    if (activeTab && document.getElementById(activeTab)) {
-      switchTab(activeTab);
+      if (titleEl) titleEl.textContent = `Rincian Struk Penjualan #${idPenjualan}`;
+      if (metaEl) metaEl.textContent = 'Memuat rincian item...';
+      if (tbody) tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;">Memuat...</td></tr>';
+      openModal('modal-detail-jual');
+
+      try {
+        const semuaDetail = await FreshTrack.api('/api/laporan/struk-penjualan');
+        const items = (Array.isArray(semuaDetail) ? semuaDetail : []).filter(
+          row => Number(row.id_penjualan) === Number(idPenjualan)
+        );
+
+        const trx = riwayatPenjualan.find(r => Number(r.id_penjualan) === Number(idPenjualan));
+        if (metaEl) {
+          const tgl = formatTanggalJual(trx?.tanggal_penjualan);
+          const pelanggan = trx?.nama_pelanggan || 'Umum';
+          const kasir = trx?.nama_kasir || trx?.username || '-';
+          const metode = trx?.metode_pembayaran || '-';
+          metaEl.innerHTML =
+            `<strong>Tanggal:</strong> ${escapeHtml(tgl)} &bull; ` +
+            `<strong>Pelanggan:</strong> ${escapeHtml(pelanggan)} &bull; ` +
+            `<strong>Kasir:</strong> ${escapeHtml(kasir)} &bull; ` +
+            `<strong>Metode:</strong> ${escapeHtml(metode)}`;
+        }
+
+        if (!items.length) {
+          tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);">Detail item tidak ditemukan pada view struk.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = items.map(it => {
+          const qty = Number(it.kuantitas ?? it.qty ?? 0);
+          const satuan = it.satuan_dasar || '';
+          const harga = it.harga_satuan ?? it.harga_jual ?? 0;
+          const diskon = it.diskon_nominal ?? it.potongan_diskon ?? 0;
+          const subtotal = it.subtotal ?? it.subtotal_net ?? it.total_baris ?? 0;
+          const diskonLabel = it.persen_diskon !== undefined && it.persen_diskon !== null && Number(it.persen_diskon) > 0
+            ? `${Number(it.persen_diskon).toFixed(2)}% (${FreshTrack.formatRupiah(diskon)})`
+            : FreshTrack.formatRupiah(diskon);
+
+          return `
+          <tr>
+            <td>${escapeHtml(it.nama_produk || '-')}</td>
+            <td><strong>${escapeHtml(it.kode_batch || '-')}</strong></td>
+            <td>${qty.toFixed(2)} ${escapeHtml(satuan)}</td>
+            <td>${FreshTrack.formatRupiah(harga)}</td>
+            <td>${escapeHtml(diskonLabel)}</td>
+            <td><strong>${FreshTrack.formatRupiah(subtotal)}</strong></td>
+          </tr>
+        `;
+        }).join('');
+      } catch (err) {
+        if (tbody) {
+          tbody.innerHTML = `<tr><td colspan="6" style="color:var(--danger);">Gagal memuat detail: ${escapeHtml(err.message)}</td></tr>`;
+        }
+      }
     }
-    hitungTotalJual();
-  });
-</script>
+
+    function resetKeranjangSetelahCheckout() {
+      const tbody = document.getElementById('tbody-jual');
+      if (tbody) {
+        while (tbody.rows.length > 1) {
+          tbody.deleteRow(tbody.rows.length - 1);
+        }
+        const firstRow = tbody.rows[0];
+        if (firstRow) {
+          const qtyInput = firstRow.querySelector('.qty-jual');
+          if (qtyInput) qtyInput.value = '1.00';
+          delete firstRow.dataset.kotor;
+          delete firstRow.dataset.diskon;
+          delete firstRow.dataset.fefoSeq;
+        }
+      }
+
+      const pelangganSelect = document.querySelector('select[name="id_pelanggan"]');
+      if (pelangganSelect) pelangganSelect.value = '';
+
+      const metodeSelect = document.getElementById('metode-pembayaran');
+      if (metodeSelect) metodeSelect.value = 'TUNAI';
+
+      const inputBayar = document.getElementById('input-total-bayar');
+      if (inputBayar) {
+        inputBayar.readOnly = false;
+        inputBayar.value = '0';
+      }
+
+      lastTunaiValue = null;
+    }
+  </script>
 
 </body>
+
 </html>

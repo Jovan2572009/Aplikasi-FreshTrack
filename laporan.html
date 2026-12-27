@@ -1,479 +1,899 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Laporan Operasional - FreshTrack</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    @media print {
+      @page {
+        size: A4 landscape;
+        margin: 10mm;
+      }
+
+      .sidebar,
+      .topbar,
+      .master-tabs,
+      .table-toolbar,
+      .btn-print-hide,
+      .tab-content:not(.active) {
+        display: none !important;
+      }
+
+      .app-wrapper,
+      .main-content,
+      .content-container,
+      .panel {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+
+      .table-responsive {
+        overflow: visible !important;
+        max-width: 100% !important;
+      }
+
+      table {
+        width: 100% !important;
+        table-layout: fixed;
+        border-collapse: collapse;
+        font-size: 9pt;
+      }
+
+      th,
+      td {
+        padding: 5px 6px !important;
+        word-wrap: break-word;
+        overflow-wrap: anywhere;
+        white-space: normal;
+      }
+
+      .report-summary-strip {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+        break-inside: avoid;
+      }
+
+      tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      #tab-lap-musnah .report-summary-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-<div class="app-wrapper">
-  <!-- SIDEBAR NAVIGASI TERPADU -->
-  <aside class="sidebar">
-    <div class="sidebar-header">
-      <div class="brand-icon">FT</div>
-      <div>
-        <h2>FreshTrack</h2>
-        <span>Inventaris Buah & Sayur</span>
-      </div>
-    </div>
-
-    <ul class="sidebar-menu">
-      <li><a href="dashboard.html">Dashboard</a></li>
-
-      <li class="menu-section">Data Master</li>
-      <li><a href="data-master.html?tab=tab-kategori">Kategori Produk</a></li>
-      <li><a href="data-master.html?tab=tab-produk">Produk</a></li>
-      <li><a href="data-master.html?tab=tab-supplier">Supplier</a></li>
-      <li><a href="data-master.html?tab=tab-pelanggan">Pelanggan</a></li>
-      <li><a href="data-master.html?tab=tab-pengguna">Pengguna (Admin)</a></li>
-
-      <li class="menu-section">Operasional Gudang</li>
-      <li><a href="operasional-gudang.html?tab=tab-pembelian">Transaksi Pembelian</a></li>
-      <li><a href="operasional-gudang.html?tab=tab-riwayat-beli">Riwayat Pembelian</a></li>
-      <li><a href="operasional-gudang.html?tab=tab-stok-batch">Daftar Stok Batch</a></li>
-      <li><a href="operasional-gudang.html?tab=tab-kedaluwarsa">Pemantauan Kedaluwarsa</a></li>
-      <li><a href="operasional-gudang.html?tab=tab-parcel">Perakitan Parcel</a></li>
-      <li><a href="operasional-gudang.html?tab=tab-diskon">Aturan Diskon</a></li>
-      <li><a href="operasional-gudang.html?tab=tab-pemusnahan">Pemusnahan Stok</a></li>
-
-      <li class="menu-section">Kasir & Transaksi</li>
-      <li><a href="kasir-penjualan.html?tab=tab-transaksi-jual">Transaksi Penjualan</a></li>
-      <li><a href="kasir-penjualan.html?tab=tab-riwayat-jual">Riwayat Penjualan</a></li>
-
-      <li class="menu-section">Laporan</li>
-      <li><a href="laporan.html?tab=tab-lap-stok" class="active" onclick="switchTab('tab-lap-stok', event)">Laporan Stok & Kedaluwarsa</a></li>
-      <li><a href="laporan.html?tab=tab-lap-beli" onclick="switchTab('tab-lap-beli', event)">Laporan Pembelian</a></li>
-      <li><a href="laporan.html?tab=tab-lap-jual" onclick="switchTab('tab-lap-jual', event)">Laporan Penjualan</a></li>
-      <li><a href="laporan.html?tab=tab-lap-musnah" onclick="switchTab('tab-lap-musnah', event)">Laporan Pemusnahan</a></li>
-    </ul>
-  </aside>
-
-  <!-- KONTEN UTAMA -->
-  <div class="main-content">
-    <header class="topbar">
-      <div class="page-title">
-        <h1>Pusat Laporan Operasional</h1>
-      </div>
-      <div class="user-profile">
-        <span class="role-badge">ROLE: ADMIN</span>
-        <span class="user-name">Budi Santoso</span>
-        <a href="login.html" class="btn-logout">Logout</a>
-      </div>
-    </header>
-
-    <main class="content-container">
-
-      <!-- TAB NAVIGASI 4 LAPORAN UTAMA -->
-      <div class="master-tabs">
-        <button class="tab-btn active" data-target="tab-lap-stok" onclick="switchTab('tab-lap-stok', event)">1. Laporan Stok & Kedaluwarsa</button>
-        <button class="tab-btn" data-target="tab-lap-beli" onclick="switchTab('tab-lap-beli', event)">2. Laporan Pembelian</button>
-        <button class="tab-btn" data-target="tab-lap-jual" onclick="switchTab('tab-lap-jual', event)">3. Laporan Penjualan</button>
-        <button class="tab-btn" data-target="tab-lap-musnah" onclick="switchTab('tab-lap-musnah', event)">4. Laporan Pemusnahan</button>
+  <div class="app-wrapper">
+    <!-- SIDEBAR NAVIGASI TERPADU -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand-icon">FT</div>
+        <div>
+          <h2>FreshTrack</h2>
+          <span>Inventaris Buah &amp; Sayur</span>
+        </div>
       </div>
 
-      <!-- =========================================================
+      <ul class="sidebar-menu">
+        <li><a href="dashboard.html">Dashboard</a></li>
+
+        <li class="menu-section">Data Master</li>
+        <li><a href="data-master.html?tab=tab-kategori">Kategori Produk</a></li>
+        <li><a href="data-master.html?tab=tab-produk">Produk</a></li>
+        <li><a href="data-master.html?tab=tab-supplier">Supplier</a></li>
+        <li><a href="data-master.html?tab=tab-pelanggan">Pelanggan</a></li>
+        <li><a href="data-master.html?tab=tab-pengguna">Pengguna (Admin)</a></li>
+
+        <li class="menu-section">Operasional Gudang</li>
+        <li><a href="operasional-gudang.html?tab=tab-pembelian">Transaksi Pembelian</a></li>
+        <li><a href="operasional-gudang.html?tab=tab-riwayat-beli">Riwayat Pembelian</a></li>
+        <li><a href="operasional-gudang.html?tab=tab-stok-batch">Daftar Stok Batch</a></li>
+        <li><a href="operasional-gudang.html?tab=tab-kedaluwarsa">Pemantauan Kedaluwarsa</a></li>
+        <li><a href="operasional-gudang.html?tab=tab-parcel">Perakitan Parcel</a></li>
+        <li><a href="operasional-gudang.html?tab=tab-diskon">Aturan Diskon</a></li>
+        <li><a href="operasional-gudang.html?tab=tab-pemusnahan">Pemusnahan Stok</a></li>
+
+        <li class="menu-section">Kasir &amp; Transaksi</li>
+        <li><a href="kasir-penjualan.html?tab=tab-transaksi-jual">Transaksi Penjualan</a></li>
+        <li><a href="kasir-penjualan.html?tab=tab-riwayat-jual">Riwayat Penjualan</a></li>
+
+        <li class="menu-section">Laporan</li>
+        <li><a href="laporan.html?tab=tab-lap-stok" class="active" onclick="switchTab('tab-lap-stok', event)">Laporan
+            Stok &amp; Kedaluwarsa</a></li>
+        <li><a href="laporan.html?tab=tab-lap-beli" onclick="switchTab('tab-lap-beli', event)">Laporan Pembelian</a>
+        </li>
+        <li><a href="laporan.html?tab=tab-lap-jual" onclick="switchTab('tab-lap-jual', event)">Laporan Penjualan</a>
+        </li>
+        <li><a href="laporan.html?tab=tab-lap-musnah" onclick="switchTab('tab-lap-musnah', event)">Laporan
+            Pemusnahan</a></li>
+      </ul>
+    </aside>
+
+    <!-- KONTEN UTAMA -->
+    <div class="main-content">
+      <header class="topbar">
+        <div class="page-title">
+          <h1>Pusat Laporan Operasional</h1>
+        </div>
+        <div class="user-profile">
+          <span class="role-badge">ROLE: ADMIN</span>
+          <span class="user-name">Admin Utama (admin1)</span>
+          <a href="login.html" class="btn-logout">Logout</a>
+        </div>
+      </header>
+
+      <main class="content-container">
+
+        <!-- TAB NAVIGASI 4 LAPORAN UTAMA -->
+        <div class="master-tabs">
+          <button type="button" class="tab-btn active" data-target="tab-lap-stok"
+            onclick="switchTab('tab-lap-stok', event)">1. Laporan Stok &amp; Kedaluwarsa</button>
+          <button type="button" class="tab-btn" data-target="tab-lap-beli" onclick="switchTab('tab-lap-beli', event)">2.
+            Laporan Pembelian</button>
+          <button type="button" class="tab-btn" data-target="tab-lap-jual" onclick="switchTab('tab-lap-jual', event)">3.
+            Laporan Penjualan</button>
+          <button type="button" class="tab-btn" data-target="tab-lap-musnah"
+            onclick="switchTab('tab-lap-musnah', event)">4. Laporan Pemusnahan</button>
+        </div>
+
+        <!-- =========================================================
            TAB 1: LAPORAN STOK & KEDALUWARSA
            ========================================================= -->
-      <section id="tab-lap-stok" class="tab-content active">
-        <div class="panel">
-          <div class="panel-header">
-            <h3>Laporan Persediaan Stok & Status Kedaluwarsa Per Batch</h3>
-            <button class="btn btn-outline btn-sm btn-print-hide" onclick="window.print()">Cetak Laporan</button>
-          </div>
+        <section id="tab-lap-stok" class="tab-content active">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Laporan Persediaan Stok &amp; Status Kedaluwarsa Per Batch</h3>
+              <button type="button" class="btn btn-outline btn-sm btn-print-hide" onclick="window.print()">Cetak
+                Laporan</button>
+            </div>
 
-          <!-- Filter Laporan Stok -->
-          <div class="table-toolbar">
-            <div class="search-box">
-              <select id="filter-jenis-stok" class="filter-select" onchange="filterLaporanStok()">
-                <option value="SEMUA">Jenis: Semua Stok Batch</option>
-                <option value="MENDEKATI">Jenis: Mendekati Kedaluwarsa (&le; 3 Hari)</option>
-                <option value="KEDALUWARSA">Jenis: Batch Sudah Kedaluwarsa</option>
-              </select>
-              <select class="filter-select">
-                <option value="">Semua Kategori</option>
-                <option value="BUAH">BUAH</option>
-                <option value="SAYUR">SAYUR</option>
-              </select>
-              <input type="text" class="search-input" placeholder="Cari produk atau kode batch...">
+            <div class="table-toolbar">
+              <div class="search-box">
+                <select id="filter-jenis-stok" class="filter-select" onchange="filterLaporanStok()">
+                  <option value="SEMUA">Jenis: Semua Stok Batch</option>
+                  <option value="WASPADA_KRITIS">Jenis: Mendekati Kedaluwarsa (&le; 3 Hari)</option>
+                  <option value="LEWAT_ED">Jenis: Batch Sudah Kedaluwarsa</option>
+                </select>
+                <select id="filter-kat-stok" class="filter-select" onchange="filterLaporanStok()">
+                  <option value="">Semua Kategori</option>
+                  <option value="BUAH">BUAH</option>
+                  <option value="SAYUR">SAYUR</option>
+                </select>
+                <input type="text" id="cari-stok" class="search-input" placeholder="Cari produk atau kode batch..."
+                  oninput="filterLaporanStok()">
+              </div>
+            </div>
+
+            <div class="report-summary-strip">
+              <div class="report-stat">
+                <span>Total Batch Terdata</span>
+                <strong>6 Batch</strong>
+              </div>
+              <div class="report-stat">
+                <span>Batch Status AKTIF</span>
+                <strong style="color: var(--primary);">6 Batch</strong>
+              </div>
+              <div class="report-stat">
+                <span>Mendekati ED (&le; 3 Hari)</span>
+                <strong style="color: var(--accent);">4 Batch</strong>
+              </div>
+              <div class="report-stat">
+                <span>Sudah Kedaluwarsa</span>
+                <strong style="color: var(--danger);">0 Batch</strong>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table id="tabel-lap-stok">
+                <thead>
+                  <tr>
+                    <th>Kode Batch</th>
+                    <th>Nama Produk</th>
+                    <th>Kategori</th>
+                    <th>Tgl Masuk</th>
+                    <th>Tgl Kedaluwarsa</th>
+                    <th>Stok Awal</th>
+                    <th>Sisa Stok</th>
+                    <th>Alert ED</th>
+                    <th>Status Batch</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr data-kategori="SAYUR" data-alert="KRITIS">
+                    <td><strong>BTH-BYM-001</strong></td>
+                    <td>Bayam Hijau</td>
+                    <td>SAYUR</td>
+                    <td>15 Des 2026</td>
+                    <td>21 Des 2026</td>
+                    <td>20.00 IKAT</td>
+                    <td><strong>20.00 IKAT</strong></td>
+                    <td><span class="badge badge-alert-kritis">KRITIS (1 Hari)</span></td>
+                    <td><span class="badge badge-aktif">AKTIF</span></td>
+                  </tr>
+                  <tr data-kategori="BUAH" data-alert="WASPADA">
+                    <td><strong>BTH-APL-001</strong></td>
+                    <td>Apel Fuji</td>
+                    <td>BUAH</td>
+                    <td>15 Des 2026</td>
+                    <td>22 Des 2026</td>
+                    <td>2.00 KG</td>
+                    <td><strong>1.50 KG</strong></td>
+                    <td><span class="badge badge-alert-waspada">WASPADA (2 Hari)</span></td>
+                    <td><span class="badge badge-aktif">AKTIF</span></td>
+                  </tr>
+                  <tr data-kategori="BUAH" data-alert="WASPADA">
+                    <td><strong>BTH-PRC-001</strong></td>
+                    <td>Parcel Buah Mini</td>
+                    <td>BUAH</td>
+                    <td>20 Des 2026</td>
+                    <td>22 Des 2026</td>
+                    <td>2.00 PACK</td>
+                    <td><strong>2.00 PACK</strong></td>
+                    <td><span class="badge badge-alert-waspada">WASPADA (2 Hari)</span></td>
+                    <td><span class="badge badge-aktif">AKTIF</span></td>
+                  </tr>
+                  <tr data-kategori="BUAH" data-alert="WASPADA">
+                    <td><strong>BTH-JRK-001</strong></td>
+                    <td>Jeruk Medan</td>
+                    <td>BUAH</td>
+                    <td>15 Des 2026</td>
+                    <td>23 Des 2026</td>
+                    <td>10.00 KG</td>
+                    <td><strong>8.00 KG</strong></td>
+                    <td><span class="badge badge-alert-waspada">WASPADA (3 Hari)</span></td>
+                    <td><span class="badge badge-aktif">AKTIF</span></td>
+                  </tr>
+                  <tr data-kategori="BUAH" data-alert="AMAN">
+                    <td><strong>BTH-APL-002</strong></td>
+                    <td>Apel Fuji</td>
+                    <td>BUAH</td>
+                    <td>18 Des 2026</td>
+                    <td>28 Des 2026</td>
+                    <td>5.00 KG</td>
+                    <td><strong>5.00 KG</strong></td>
+                    <td><span class="badge badge-alert-aman">AMAN (8 Hari)</span></td>
+                    <td><span class="badge badge-aktif">AKTIF</span></td>
+                  </tr>
+                  <tr data-kategori="BUAH" data-alert="AMAN">
+                    <td><strong>BTH-JRK-002</strong></td>
+                    <td>Jeruk Medan</td>
+                    <td>BUAH</td>
+                    <td>18 Des 2026</td>
+                    <td>30 Des 2026</td>
+                    <td>3.00 KG</td>
+                    <td><strong>3.00 KG</strong></td>
+                    <td><span class="badge badge-alert-aman">AMAN (10 Hari)</span></td>
+                    <td><span class="badge badge-aktif">AKTIF</span></td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
+        </section>
 
-          <!-- Ringkasan Angka Stok -->
-          <div class="report-summary-strip">
-            <div class="report-stat">
-              <span>Total Batch Terdata</span>
-              <strong>5 Batch</strong>
-            </div>
-            <div class="report-stat">
-              <span>Batch Status AKTIF</span>
-              <strong style="color: var(--primary);">2 Batch</strong>
-            </div>
-            <div class="report-stat">
-              <span>Mendekati Kedaluwarsa</span>
-              <strong style="color: var(--accent);">1 Batch</strong>
-            </div>
-            <div class="report-stat">
-              <span>Sudah Kedaluwarsa</span>
-              <strong style="color: var(--danger);">1 Batch</strong>
-            </div>
-          </div>
-
-          <div class="table-responsive">
-            <table id="tabel-lap-stok">
-              <thead>
-                <tr>
-                  <th>Kode Batch</th>
-                  <th>Nama Produk</th>
-                  <th>Kategori</th>
-                  <th>Tgl Masuk</th>
-                  <th>Tgl Kedaluwarsa</th>
-                  <th>Stok Awal</th>
-                  <th>Sisa Stok</th>
-                  <th>Sisa Hari</th>
-                  <th>Status Batch</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr data-kondisi="NORMAL">
-                  <td><strong>BCH-202612-001</strong></td>
-                  <td>Apel Fuji Premium</td>
-                  <td>BUAH</td>
-                  <td>10 Des 2026</td>
-                  <td>25 Des 2026</td>
-                  <td>60.0 KG</td>
-                  <td><strong>45.5 KG</strong></td>
-                  <td>11 Hari</td>
-                  <td><span class="badge badge-aktif">AKTIF</span></td>
-                </tr>
-                <tr data-kondisi="MENDEKATI">
-                  <td><strong>BCH-202612-004</strong></td>
-                  <td>Bayam Hijau Organik</td>
-                  <td>SAYUR</td>
-                  <td>13 Des 2026</td>
-                  <td>16 Des 2026</td>
-                  <td>40.0 IKAT</td>
-                  <td><strong>18.0 IKAT</strong></td>
-                  <td><strong style="color: var(--accent);">2 Hari</strong></td>
-                  <td><span class="badge badge-warning">MENDEKATI ED</span></td>
-                </tr>
-                <tr data-kondisi="KEDALUWARSA">
-                  <td><strong>BCH-202612-002</strong></td>
-                  <td>Mangga Harum Manis Kupas</td>
-                  <td>BUAH</td>
-                  <td>11 Des 2026</td>
-                  <td>13 Des 2026</td>
-                  <td>20.0 PACK</td>
-                  <td><strong>4.0 PACK</strong></td>
-                  <td><strong style="color: var(--danger);">Lewat 1 Hari</strong></td>
-                  <td><span class="badge badge-expired">KEDALUWARSA</span></td>
-                </tr>
-                <tr data-kondisi="NORMAL">
-                  <td><strong>BCH-202612-003</strong></td>
-                  <td>Jeruk Medan</td>
-                  <td>BUAH</td>
-                  <td>08 Des 2026</td>
-                  <td>20 Des 2026</td>
-                  <td>35.0 KG</td>
-                  <td>0.0 KG</td>
-                  <td>6 Hari</td>
-                  <td><span class="badge badge-habis">HABIS</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           TAB 2: LAPORAN PEMBELIAN
+        <!-- =========================================================
+           TAB 2: LAPORAN PEMBELIAN (vw_riwayat_pembelian)
            ========================================================= -->
-      <section id="tab-lap-beli" class="tab-content">
-        <div class="panel">
-          <div class="panel-header">
-            <h3>Laporan Transaksi Pembelian Barang</h3>
-            <button class="btn btn-outline btn-sm btn-print-hide" onclick="window.print()">Cetak Laporan</button>
-          </div>
+        <section id="tab-lap-beli" class="tab-content">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Laporan Transaksi Pembelian Barang</h3>
+              <button type="button" class="btn btn-outline btn-sm btn-print-hide" onclick="window.print()">Cetak
+                Laporan</button>
+            </div>
 
-          <div class="table-toolbar">
-            <div class="search-box">
-              <input type="date" class="filter-select" value="2026-12-01" title="Dari Tanggal">
-              <span style="align-self: center; font-size: 13px; color: var(--text-muted);">s/d</span>
-              <input type="date" class="filter-select" value="2026-12-14" title="Sampai Tanggal">
-              <select class="filter-select">
-                <option value="">Semua Supplier</option>
-                <option value="1">CV. Agro Segar Lembang</option>
-                <option value="2">UD. Kebun Buah Nusantara</option>
-              </select>
-              <button class="btn btn-primary btn-sm">Terapkan Filter</button>
+            <div class="table-toolbar">
+              <div class="search-box">
+                <input type="date" id="tgl-mulai-beli" class="filter-select" value="2026-12-01"
+                  onchange="renderLaporanPembelian()">
+                <span style="align-self: center; font-size: 13px; color: var(--text-muted);">s/d</span>
+                <input type="date" id="tgl-selesai-beli" class="filter-select" value="2026-12-24"
+                  onchange="renderLaporanPembelian()">
+                <select id="filter-supplier-beli" class="filter-select" onchange="renderLaporanPembelian()">
+                  <option value="">Semua Supplier</option>
+                </select>
+              </div>
+            </div>
+
+
+            <div class="report-summary-strip">
+              <div class="report-stat">
+                <span>Periode Laporan</span>
+                <strong>01 - 20 Des 2026</strong>
+              </div>
+              <div class="report-stat">
+                <span>Total Transaksi Pembelian</span>
+                <strong>2 Transaksi</strong>
+              </div>
+              <div class="report-stat">
+                <span>Total Batch Terbentuk</span>
+                <strong>5 Batch</strong>
+              </div>
+              <div class="report-stat">
+                <span>Total Pengeluaran Pembelian</span>
+                <strong style="color: var(--primary);">Rp 580.000,00</strong>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>No. Pembelian</th>
+                    <th>Tanggal</th>
+                    <th>Supplier</th>
+                    <th>Petugas</th>
+                    <th>Rincian Batch</th>
+                    <th>Total Pembelian</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>#PB-2</strong></td>
+                    <td>18 Des 2026</td>
+                    <td>Kebun Lembang Jaya</td>
+                    <td>Staf Gudang</td>
+                    <td>BTH-APL-002 (5.00 KG), BTH-JRK-002 (3.00 KG)</td>
+                    <td><strong>Rp 220.000,00</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>#PB-1</strong></td>
+                    <td>15 Des 2026</td>
+                    <td>CV Segar Nusantara</td>
+                    <td>Staf Gudang</td>
+                    <td>BTH-APL-001 (2.00 KG), BTH-JRK-001 (10.00 KG), BTH-BYM-001 (20.00 IKAT)</td>
+                    <td><strong>Rp 360.000,00</strong></td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
+        </section>
 
-          <div class="report-summary-strip">
-            <div class="report-stat">
-              <span>Periode Laporan</span>
-              <strong>01 - 14 Des 2026</strong>
-            </div>
-            <div class="report-stat">
-              <span>Total Transaksi Pembelian</span>
-              <strong>2 Transaksi</strong>
-            </div>
-            <div class="report-stat">
-              <span>Total Batch Terbentuk</span>
-              <strong>5 Batch</strong>
-            </div>
-            <div class="report-stat">
-              <span>Total Pengeluaran Pembelian</span>
-              <strong style="color: var(--primary);">Rp 4.250.000</strong>
-            </div>
-          </div>
-
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr>
-                  <th>No. Pembelian</th>
-                  <th>Tanggal</th>
-                  <th>Supplier</th>
-                  <th>Petugas</th>
-                  <th>Rincian Produk & Batch</th>
-                  <th>Total Pembelian</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>#PB-2026-014</strong></td>
-                  <td>14 Des 2026</td>
-                  <td>CV. Agro Segar Lembang</td>
-                  <td>Andi Wijaya</td>
-                  <td>Apel Fuji (50 KG), Bayam Organik (400 IKAT)</td>
-                  <td><strong>Rp 2.450.000</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>#PB-2026-013</strong></td>
-                  <td>11 Des 2026</td>
-                  <td>UD. Kebun Buah Nusantara</td>
-                  <td>Budi Santoso</td>
-                  <td>Jeruk Medan (35 KG), Mangga Kupas (20 PACK)</td>
-                  <td><strong>Rp 1.800.000</strong></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           TAB 3: LAPORAN PENJUALAN
+        <!-- =========================================================
+           TAB 3: LAPORAN PENJUALAN (vw_ringkasan_penjualan_harian)
            ========================================================= -->
-      <section id="tab-lap-jual" class="tab-content">
-        <div class="panel">
-          <div class="panel-header">
-            <h3>Laporan Transaksi Penjualan (Eceran & Grosir)</h3>
-            <button class="btn btn-outline btn-sm btn-print-hide" onclick="window.print()">Cetak Laporan</button>
-          </div>
+        <section id="tab-lap-jual" class="tab-content">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Laporan Transaksi Penjualan (Eceran &amp; Grosir)</h3>
+              <button type="button" class="btn btn-outline btn-sm btn-print-hide" onclick="window.print()">Cetak
+                Laporan</button>
+            </div>
 
-          <div class="table-toolbar">
-            <div class="search-box">
-              <input type="date" class="filter-select" value="2026-12-01">
-              <span style="align-self: center; font-size: 13px; color: var(--text-muted);">s/d</span>
-              <input type="date" class="filter-select" value="2026-12-14">
-              <select class="filter-select">
-                <option value="">Semua Metode Pembayaran</option>
-                <option value="TUNAI">TUNAI</option>
-                <option value="QRIS">QRIS</option>
-                <option value="TRANSFER">TRANSFER</option>
-                <option value="DEBIT">DEBIT</option>
-              </select>
-              <button class="btn btn-primary btn-sm">Terapkan Filter</button>
+            <div class="table-toolbar">
+              <div class="search-box">
+                <input type="date" id="tgl-mulai-jual" class="filter-select" value="2026-12-01"
+                  onchange="renderLaporanPenjualan()">
+                <span style="align-self: center; font-size: 13px; color: var(--text-muted);">s/d</span>
+                <input type="date" id="tgl-selesai-jual" class="filter-select" value="2026-12-25"
+                  onchange="renderLaporanPenjualan()">
+                <select id="filter-metode-jual" class="filter-select" onchange="renderLaporanPenjualan()">
+                  <option value="">Semua Metode Pembayaran</option>
+                  <option value="TUNAI">TUNAI</option>
+                  <option value="QRIS">QRIS</option>
+                  <option value="TRANSFER">TRANSFER</option>
+                  <option value="DEBIT">DEBIT</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="report-summary-strip">
+              <div class="report-stat">
+                <span>Periode Laporan</span>
+                <strong>01 - 20 Des 2026</strong>
+              </div>
+              <div class="report-stat">
+                <span>Jumlah Transaksi</span>
+                <strong>0 Transaksi</strong>
+              </div>
+              <div class="report-stat">
+                <span>Total Diskon Diberikan</span>
+                <strong style="color: var(--danger);">Rp 0,00</strong>
+              </div>
+              <div class="report-stat">
+                <span>Total Omzet Penjualan</span>
+                <strong style="color: var(--primary);">Rp 0,00</strong>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tanggal</th>
+                    <th>Metode Bayar</th>
+                    <th>Jumlah Transaksi</th>
+                    <th>Total Diskon</th>
+                    <th>Total Omzet</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td colspan="5" style="text-align: center; color: var(--text-muted);">
+                      Belum ada transaksi penjualan pada seed awal (2026-12-20).
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
+        </section>
 
-          <div class="report-summary-strip">
-            <div class="report-stat">
-              <span>Periode Laporan</span>
-              <strong>01 - 14 Des 2026</strong>
-            </div>
-            <div class="report-stat">
-              <span>Jumlah Transaksi</span>
-              <strong>3 Transaksi</strong>
-            </div>
-            <div class="report-stat">
-              <span>Total Diskon Diberikan</span>
-              <strong style="color: var(--danger);">Rp 30.000</strong>
-            </div>
-            <div class="report-stat">
-              <span>Total Omzet Penjualan</span>
-              <strong style="color: var(--primary);">Rp 1.221.000</strong>
-            </div>
-          </div>
-
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr>
-                  <th>No. Penjualan</th>
-                  <th>Tanggal</th>
-                  <th>Pelanggan</th>
-                  <th>Kasir</th>
-                  <th>Metode Bayar</th>
-                  <th>Total Penjualan</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>#PJ-2026-089</strong></td>
-                  <td>14 Des 2026</td>
-                  <td>Restoran Sehat Alami</td>
-                  <td>Rina Marlina</td>
-                  <td><span class="badge badge-bentuk">TRANSFER</span></td>
-                  <td><strong>Rp 680.000</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>#PJ-2026-088</strong></td>
-                  <td>14 Des 2026</td>
-                  <td>Umum / Non-Member</td>
-                  <td>Rina Marlina</td>
-                  <td><span class="badge badge-aktif">TUNAI</span></td>
-                  <td><strong>Rp 91.000</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>#PJ-2026-087</strong></td>
-                  <td>14 Des 2026</td>
-                  <td>Siti Aminah (Grosir Pasar)</td>
-                  <td>Budi Santoso</td>
-                  <td><span class="badge badge-warning">QRIS</span></td>
-                  <td><strong>Rp 450.000</strong></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- =========================================================
-           TAB 4: LAPORAN PEMUSNAHAN STOK
+        <!-- =========================================================
+           TAB 4: LAPORAN PEMUSNAHAN STOK (vw_laporan_pemusnahan)
            ========================================================= -->
-      <section id="tab-lap-musnah" class="tab-content">
-        <div class="panel">
-          <div class="panel-header">
-            <h3>Laporan Pemusnahan Stok Rusak & Kedaluwarsa</h3>
-            <button class="btn btn-outline btn-sm btn-print-hide" onclick="window.print()">Cetak Laporan</button>
-          </div>
+        <section id="tab-lap-musnah" class="tab-content">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Laporan Pemusnahan Stok Rusak &amp; Kedaluwarsa</h3>
+              <button type="button" class="btn btn-outline btn-sm btn-print-hide" onclick="window.print()">Cetak
+                Laporan</button>
+            </div>
 
-          <div class="table-toolbar">
-            <div class="search-box">
-              <input type="date" class="filter-select" value="2026-12-01">
-              <span style="align-self: center; font-size: 13px; color: var(--text-muted);">s/d</span>
-              <input type="date" class="filter-select" value="2026-12-14">
-              <input type="text" class="search-input" placeholder="Cari produk atau kode batch...">
-              <button class="btn btn-primary btn-sm">Terapkan Filter</button>
+            <div class="table-toolbar">
+              <div class="search-box">
+                <input type="date" id="tgl-mulai-musnah" class="filter-select" value="2026-12-01"
+                  onchange="renderLaporanPemusnahan()">
+                <span style="align-self: center; font-size: 13px; color: var(--text-muted);">s/d</span>
+                <input type="date" id="tgl-selesai-musnah" class="filter-select" value="2026-12-25"
+                  onchange="renderLaporanPemusnahan()">
+                <input type="text" id="cari-musnah" class="search-input" placeholder="Cari produk atau kode batch..."
+                  oninput="renderLaporanPemusnahan()">
+              </div>
+            </div>
+
+
+            <div class="report-summary-strip">
+              <div class="report-stat">
+                <span>Periode Laporan</span>
+                <strong>01 - 20 Des 2026</strong>
+              </div>
+              <div class="report-stat">
+                <span>Total Kejadian Pemusnahan</span>
+                <strong>1 Catatan</strong>
+              </div>
+              <div class="report-stat">
+                <span>Estimasi Nilai HPP Musnah</span>
+                <strong style="color: var(--danger);">Rp 20.000,00</strong>
+              </div>
+            </div>
+
+            <div class="table-responsive">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Tgl Musnah</th>
+                    <th>Kode Batch</th>
+                    <th>Nama Produk</th>
+                    <th>Jumlah Musnah</th>
+                    <th>Alasan Pemusnahan</th>
+                    <th>Status Akhir Batch</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>20 Des 2026</td>
+                    <td><strong>BTH-JRK-001</strong></td>
+                    <td>Jeruk Medan</td>
+                    <td><strong>1.00 KG</strong></td>
+                    <td>Buah memar saat sortir pra-operasional</td>
+                    <td><span class="badge badge-aktif">AKTIF (Sisa 8.00 KG)</span></td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
           </div>
+        </section>
 
-          <div class="report-summary-strip">
-            <div class="report-stat">
-              <span>Periode Laporan</span>
-              <strong>01 - 14 Des 2026</strong>
-            </div>
-            <div class="report-stat">
-              <span>Total Kejadian Pemusnahan</span>
-              <strong>2 Catatan</strong>
-            </div>
-            <div class="report-stat">
-              <span>Estimasi Nilai Harga Beli Musnah</span>
-              <strong style="color: var(--danger);">Rp 162.500</strong>
-            </div>
-          </div>
-
-          <div class="table-responsive">
-            <table>
-              <thead>
-                <tr>
-                  <th>Tgl Musnah</th>
-                  <th>Kode Batch</th>
-                  <th>Nama Produk</th>
-                  <th>Jumlah Musnah</th>
-                  <th>Alasan Pemusnahan</th>
-                  <th>Status Akhir Batch</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>05 Des 2026</td>
-                  <td><strong>BCH-202611-019</strong></td>
-                  <td>Tomat Merah Segar</td>
-                  <td><strong>12.5 KG</strong></td>
-                  <td>Melewati tanggal kedaluwarsa & mulai membusuk</td>
-                  <td><span class="badge badge-musnah">DIMUSNAHKAN</span></td>
-                </tr>
-                <tr>
-                  <td>12 Des 2026</td>
-                  <td><strong>BCH-202612-001</strong></td>
-                  <td>Apel Fuji Premium</td>
-                  <td><strong>2.0 KG</strong></td>
-                  <td>Buah memar/rusak saat penyortiran gudang</td>
-                  <td><span class="badge badge-aktif">AKTIF (Sisa 45.5 KG)</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-    </main>
+      </main>
+    </div>
   </div>
-</div>
 
-<!-- SCRIPT NAVIGASI TAB & FILTER LAPORAN -->
-<script>
-  function switchTab(tabId, event) {
-    if (event) event.preventDefault();
-    
-    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-    
-    const targetBtn = document.querySelector(`.tab-btn[data-target="${tabId}"]`);
-    const targetContent = document.getElementById(tabId);
-    
-    if (targetBtn && targetContent) {
-      targetBtn.classList.add('active');
-      targetContent.classList.add('active');
+  <script src="/app.js"></script>
+  <script>
+    const laporanCache = {
+      stokBatch: [],
+      pembelian: [],
+      penjualan: [],
+      pemusnahan: [],
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
     }
 
-    document.querySelectorAll('.sidebar-menu a').forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') && link.getAttribute('href').includes(tabId)) {
-        link.classList.add('active');
-      }
-    });
-
-    const newUrl = `${window.location.pathname}?tab=${tabId}`;
-    window.history.replaceState(null, '', newUrl);
-  }
-
-  // Filter simulasi pada Laporan Stok & Kedaluwarsa
-  function filterLaporanStok() {
-    const filter = document.getElementById('filter-jenis-stok').value;
-    document.querySelectorAll('#tabel-lap-stok tbody tr').forEach(row => {
-      const kondisi = row.getAttribute('data-kondisi');
-      if (filter === 'SEMUA' || kondisi === filter) {
-        row.style.display = '';
-      } else {
-        row.style.display = 'none';
-      }
-    });
-  }
-
-  window.addEventListener('DOMContentLoaded', () => {
-    const params = new URLSearchParams(window.location.search);
-    const activeTab = params.get('tab');
-    if (activeTab && document.getElementById(activeTab)) {
-      switchTab(activeTab);
+    function formatTanggalIndo(isoStr) {
+      if (!isoStr) return '-';
+      const d = new Date(String(isoStr).slice(0, 10) + 'T00:00:00');
+      if (Number.isNaN(d.getTime())) return String(isoStr);
+      return d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
     }
-  });
-</script>
+
+    function switchTab(tabId, event) {
+      if (event) event.preventDefault();
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      const btn = document.querySelector(`.tab-btn[data-target="${tabId}"]`);
+      const sec = document.getElementById(tabId);
+      if (btn && sec) {
+        btn.classList.add('active');
+        sec.classList.add('active');
+      }
+      document.querySelectorAll('.sidebar-menu a').forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') && link.getAttribute('href').includes(tabId)) link.classList.add('active');
+      });
+      window.history.replaceState(null, '', `${window.location.pathname}?tab=${tabId}`);
+    }
+
+    function applySessionUI(user) {
+      const roleEl = document.querySelector('.topbar .role-badge');
+      const nameEl = document.querySelector('.topbar .user-name');
+      const logoutBtn = document.querySelector('.topbar .btn-logout');
+      if (roleEl) roleEl.textContent = `ROLE: ${user.role}`;
+      if (nameEl) nameEl.textContent = `${user.nama_pengguna} (${user.username})`;
+      if (logoutBtn) {
+        logoutBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          FreshTrack.logout();
+        });
+      }
+    }
+
+    function deriveAlertCode(b) {
+      const status = String(b.status_batch || '').toUpperCase();
+      const sisa = b.sisa_hari !== undefined && b.sisa_hari !== null ? Number(b.sisa_hari) : null;
+      if (status === 'KEDALUWARSA' || (sisa !== null && sisa < 0)) return 'LEWAT_ED';
+      if (sisa !== null && sisa <= 1) return 'KRITIS';
+      if (sisa !== null && sisa <= 3) return 'WASPADA';
+      return 'AMAN';
+    }
+
+    function renderAlertBadge(code, sisaHari) {
+      const hariText = sisaHari !== null && sisaHari !== undefined && !Number.isNaN(Number(sisaHari))
+        ? ` (${Number(sisaHari)} Hari)`
+        : '';
+      if (code === 'LEWAT_ED') return `<span class="badge badge-alert-lewat">LEWAT ED${hariText}</span>`;
+      if (code === 'KRITIS') return `<span class="badge badge-alert-kritis">KRITIS${hariText}</span>`;
+      if (code === 'WASPADA') return `<span class="badge badge-alert-waspada">WASPADA${hariText}</span>`;
+      return `<span class="badge badge-alert-aman">AMAN${hariText}</span>`;
+    }
+
+    function renderLaporanStok() {
+      const rows = laporanCache.stokBatch || [];
+      const stats = document.querySelectorAll('#tab-lap-stok .report-summary-strip .report-stat strong');
+      if (rows.length && stats.length >= 4) {
+        const total = rows.length;
+        const aktif = rows.filter(b => String(b.status_batch || '').toUpperCase() === 'AKTIF').length;
+        const waspadaKritis = rows.filter(b => {
+          const code = deriveAlertCode(b);
+          return (code === 'WASPADA' || code === 'KRITIS') && String(b.status_batch || '').toUpperCase() === 'AKTIF';
+        }).length;
+        const lewatEd = rows.filter(b => deriveAlertCode(b) === 'LEWAT_ED').length;
+
+        stats[0].textContent = `${total} Batch`;
+        stats[1].textContent = `${aktif} Batch`;
+        stats[2].textContent = `${waspadaKritis} Batch`;
+        stats[3].textContent = `${lewatEd} Batch`;
+      }
+
+      const tbody = document.querySelector('#tabel-lap-stok tbody');
+      if (!tbody || !rows.length) return;
+
+      tbody.innerHTML = rows.map(b => {
+        const code = deriveAlertCode(b);
+        const kat = String(b.nama_kategori || b.kategori || '').toUpperCase();
+        const status = String(b.status_batch || 'AKTIF').toUpperCase();
+        const statusBadge = status === 'AKTIF' ? 'badge-aktif'
+          : status === 'HABIS' ? 'badge-habis'
+            : status === 'KEDALUWARSA' ? 'badge-expired'
+              : 'badge-musnah';
+
+        return `
+        <tr data-kategori="${escapeHtml(kat)}" data-alert="${escapeHtml(code)}">
+          <td><strong>${escapeHtml(b.kode_batch ?? b.id_batch)}</strong></td>
+          <td>${escapeHtml(b.nama_produk)}</td>
+          <td>${escapeHtml(kat || '-')}</td>
+          <td>${escapeHtml(formatTanggalIndo(b.tanggal_masuk))}</td>
+          <td>${escapeHtml(formatTanggalIndo(b.tanggal_kedaluwarsa))}</td>
+          <td>${FreshTrack.formatQty(b.stok_awal ?? b.sisa_stok ?? 0, b.satuan_dasar || '')}</td>
+          <td><strong>${FreshTrack.formatQty(b.sisa_stok ?? 0, b.satuan_dasar || '')}</strong></td>
+          <td>${renderAlertBadge(code, b.sisa_hari)}</td>
+          <td><span class="badge ${statusBadge}">${escapeHtml(status)}</span></td>
+        </tr>
+      `;
+      }).join('');
+
+      filterLaporanStok();
+    }
+
+    function filterLaporanStok() {
+      const jenis = document.getElementById('filter-jenis-stok')?.value || 'SEMUA';
+      const kat = document.getElementById('filter-kat-stok')?.value || '';
+      const q = (document.getElementById('cari-stok')?.value || '').toLowerCase();
+
+      document.querySelectorAll('#tabel-lap-stok tbody tr').forEach(row => {
+        const alertVal = row.dataset.alert || '';
+        const katVal = row.dataset.kategori || '';
+        const text = row.textContent.toLowerCase();
+
+        const cocokJenis =
+          jenis === 'SEMUA' ||
+          (jenis === 'WASPADA_KRITIS' && (alertVal === 'WASPADA' || alertVal === 'KRITIS')) ||
+          (jenis === 'LEWAT_ED' && alertVal === 'LEWAT_ED');
+
+        const cocokKat = !kat || katVal === kat;
+        const cocokQ = !q || text.includes(q);
+
+        row.style.display = (cocokJenis && cocokKat && cocokQ) ? '' : 'none';
+      });
+    }
+
+    function hitungJumlahBatchPembelian(rows) {
+      return (rows || []).reduce((sum, r) => {
+        if (r.jumlah_batch !== undefined && r.jumlah_batch !== null && !Number.isNaN(Number(r.jumlah_batch))) {
+          return sum + Number(r.jumlah_batch);
+        }
+        const rincian = String(r.rincian_batch || '').trim();
+        if (!rincian || rincian === '-') return sum;
+        const parts = rincian.split(',').map(s => s.trim()).filter(Boolean);
+        return sum + parts.length;
+      }, 0);
+    }
+
+    function renderLaporanPembelian() {
+      const allRows = laporanCache.pembelian || [];
+      syncSupplierFilterOptions(allRows);
+
+      const tglMulai = document.getElementById('tgl-mulai-beli')?.value || '';
+      const tglSelesai = document.getElementById('tgl-selesai-beli')?.value || '';
+      const supplierFilter = (document.getElementById('filter-supplier-beli')?.value || '').trim();
+
+      const rows = allRows.filter(r => {
+        const tglStr = String(r.tanggal_pembelian || '').slice(0, 10);
+        const cocokMulai = !tglMulai || (tglStr && tglStr >= tglMulai);
+        const cocokSelesai = !tglSelesai || (tglStr && tglStr <= tglSelesai);
+        const cocokSupplier = !supplierFilter || String(r.nama_supplier || '').trim() === supplierFilter;
+        return cocokMulai && cocokSelesai && cocokSupplier;
+      });
+
+      const stats = document.querySelectorAll('#tab-lap-beli .report-summary-strip .report-stat strong');
+      const totalNilai = rows.reduce((sum, r) => sum + Number(r.total_pembelian || 0), 0);
+      const totalBatch = hitungJumlahBatchPembelian(rows);
+
+      if (stats.length >= 4) {
+        if (tglMulai && tglSelesai) {
+          stats[0].textContent = `${formatTanggalIndo(tglMulai)} - ${formatTanggalIndo(tglSelesai)}`;
+        }
+        stats[1].textContent = `${rows.length} Transaksi`;
+        stats[2].textContent = `${totalBatch} Batch`;
+        stats[3].textContent = FreshTrack.formatRupiah(totalNilai);
+      }
+
+      const tbody = document.querySelector('#tab-lap-beli tbody');
+      if (!tbody) return;
+
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Tidak ada transaksi pembelian pada filter ini.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><strong>#PB-${escapeHtml(r.id_pembelian)}</strong></td>
+          <td>${escapeHtml(formatTanggalIndo(r.tanggal_pembelian))}</td>
+          <td>${escapeHtml(r.nama_supplier || '-')}</td>
+          <td>${escapeHtml(r.petugas ?? r.nama_petugas ?? r.username ?? '-')}</td>
+          <td>${escapeHtml(r.rincian_batch ?? r.jumlah_item ?? '-')}</td>
+          <td><strong>${FreshTrack.formatRupiah(r.total_pembelian)}</strong></td>
+        </tr>
+      `).join('');
+    }
+
+    function renderLaporanPenjualan() {
+      const allRows = laporanCache.penjualan || [];
+
+      const tglMulai = document.getElementById('tgl-mulai-jual')?.value || '';
+      const tglSelesai = document.getElementById('tgl-selesai-jual')?.value || '';
+      const metodeFilter = (document.getElementById('filter-metode-jual')?.value || '').trim().toUpperCase();
+
+      const rows = allRows.filter(r => {
+        const tglStr = String(r.tanggal_penjualan || r.tanggal || '').slice(0, 10);
+        const cocokMulai = !tglMulai || (tglStr && tglStr >= tglMulai);
+        const cocokSelesai = !tglSelesai || (tglStr && tglStr <= tglSelesai);
+        const metodeRow = String(r.metode_pembayaran || '').trim().toUpperCase();
+        const cocokMetode = !metodeFilter || metodeRow === metodeFilter;
+        return cocokMulai && cocokSelesai && cocokMetode;
+      });
+
+      const stats = document.querySelectorAll('#tab-lap-jual .report-summary-strip .report-stat strong');
+      const totalTrx = rows.reduce((sum, r) => sum + Number(r.jumlah_transaksi ?? 1), 0);
+      const totalDiskon = rows.reduce((sum, r) => sum + Number(r.total_diskon ?? r.diskon ?? 0), 0);
+      const totalOmzet = rows.reduce(
+        (sum, r) => sum + Number(r.total_omzet ?? r.total_penjualan ?? r.omzet ?? 0),
+        0
+      );
+      if (stats.length >= 4) {
+        if (tglMulai && tglSelesai) {
+          stats[0].textContent = `${formatTanggalIndo(tglMulai)} - ${formatTanggalIndo(tglSelesai)}`;
+        }
+        stats[1].textContent = `${totalTrx} Transaksi`;
+        stats[2].textContent = FreshTrack.formatRupiah(totalDiskon);
+        stats[3].textContent = FreshTrack.formatRupiah(totalOmzet);
+      }
+
+
+      const tbody = document.querySelector('#tab-lap-jual tbody');
+      if (!tbody) return;
+
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; color: var(--text-muted);">Tidak ada rekap penjualan pada filter ini.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(r => {
+        const nilai = r.total_omzet ?? r.total_penjualan ?? r.omzet ?? 0;
+        const diskon = r.total_diskon ?? 0;
+        const jmlTrx = Number(r.jumlah_transaksi ?? 0);
+        return `
+        <tr>
+          <td><strong>${escapeHtml(formatTanggalIndo(r.tanggal_penjualan || r.tanggal))}</strong></td>
+          <td><span class="badge badge-bentuk">${escapeHtml(r.metode_pembayaran || '-')}</span></td>
+          <td>${escapeHtml(jmlTrx)} Transaksi</td>
+          <td>${FreshTrack.formatRupiah(diskon)}</td>
+          <td><strong>${FreshTrack.formatRupiah(nilai)}</strong></td>
+        </tr>
+      `;
+      }).join('');
+    }
+
+    function renderLaporanPemusnahan() {
+      const allRows = laporanCache.pemusnahan || [];
+
+      const tglMulai = document.getElementById('tgl-mulai-musnah')?.value || '';
+      const tglSelesai = document.getElementById('tgl-selesai-musnah')?.value || '';
+      const q = (document.getElementById('cari-musnah')?.value || '').trim().toLowerCase();
+
+      const rows = allRows.filter(m => {
+        const tglStr = String(m.tanggal_musnah || '').slice(0, 10);
+        const cocokMulai = !tglMulai || (tglStr && tglStr >= tglMulai);
+        const cocokSelesai = !tglSelesai || (tglStr && tglStr <= tglSelesai);
+
+        const teks = [
+          m.kode_batch,
+          m.id_batch,
+          m.nama_produk,
+          m.nama_kategori,
+          m.alasan,
+          m.petugas,
+        ].join(' ').toLowerCase();
+        const cocokQ = !q || teks.includes(q);
+
+        return cocokMulai && cocokSelesai && cocokQ;
+      });
+
+      const stats = document.querySelectorAll('#tab-lap-musnah .report-summary-strip .report-stat strong');
+      const totalHpp = rows.reduce(
+        (sum, r) => sum + Number(r.estimasi_nilai_hpp ?? r.estimasi_hpp ?? r.nilai_hpp ?? 0),
+        0
+      );
+
+      if (stats.length >= 3) {
+        if (tglMulai && tglSelesai) {
+          stats[0].textContent = `${formatTanggalIndo(tglMulai)} - ${formatTanggalIndo(tglSelesai)}`;
+        }
+        stats[1].textContent = `${rows.length} Catatan`;
+        stats[2].textContent = FreshTrack.formatRupiah(totalHpp);
+      }
+
+      const tbody = document.querySelector('#tab-lap-musnah tbody');
+      if (!tbody) return;
+
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">Tidak ada data pemusnahan pada filter ini.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = rows.map(m => {
+        const status = String(m.status_akhir_batch ?? m.status_batch ?? 'AKTIF').toUpperCase();
+        const sisa = m.sisa_stok_batch !== undefined && m.sisa_stok_batch !== null
+          ? ` (Sisa ${FreshTrack.formatQty(m.sisa_stok_batch, m.satuan_dasar || '')})`
+          : '';
+        const badgeClass = status === 'DIMUSNAHKAN' ? 'badge-musnah'
+          : status === 'HABIS' ? 'badge-habis'
+            : status === 'KEDALUWARSA' ? 'badge-expired'
+              : 'badge-aktif';
+
+        return `
+          <tr>
+            <td>${escapeHtml(formatTanggalIndo(m.tanggal_musnah))}</td>
+            <td><strong>${escapeHtml(m.kode_batch ?? m.id_batch)}</strong></td>
+            <td>${escapeHtml(m.nama_produk || '-')}</td>
+            <td><strong>${FreshTrack.formatQty(m.jumlah_musnah ?? 0, m.satuan_dasar || '')}</strong></td>
+            <td>${escapeHtml(m.alasan || '-')}</td>
+            <td><span class="badge ${badgeClass}">${escapeHtml(status + sisa)}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function loadAllLaporan() {
+      const [stok, beli, jual, musnah] = await Promise.allSettled([
+        FreshTrack.api('/api/laporan/alert-ed'),
+        FreshTrack.api('/api/laporan/pembelian'),
+        FreshTrack.api('/api/laporan/penjualan-harian'),
+        FreshTrack.api('/api/laporan/pemusnahan'),
+      ]);
+
+      if (stok.status === 'fulfilled' && Array.isArray(stok.value)) laporanCache.stokBatch = stok.value;
+      if (beli.status === 'fulfilled' && Array.isArray(beli.value)) laporanCache.pembelian = beli.value;
+      if (jual.status === 'fulfilled' && Array.isArray(jual.value)) laporanCache.penjualan = jual.value;
+      if (musnah.status === 'fulfilled' && Array.isArray(musnah.value)) laporanCache.pemusnahan = musnah.value;
+
+      renderLaporanStok();
+      renderLaporanPembelian();
+      renderLaporanPenjualan();
+      renderLaporanPemusnahan();
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const tab = new URLSearchParams(window.location.search).get('tab');
+      if (tab && document.getElementById(tab)) switchTab(tab);
+
+      const user = await FreshTrack.requireSession();
+      if (!user) return;
+      applySessionUI(user);
+      await loadAllLaporan();
+    });
+
+    function syncSupplierFilterOptions(rows) {
+      const sel = document.getElementById('filter-supplier-beli');
+      if (!sel) return;
+      const prev = sel.value;
+
+      const names = new Set();
+      for (const r of (rows || [])) {
+        const nama = String(r.nama_supplier || '').trim();
+        if (nama) names.add(nama);
+      }
+
+      const sorted = Array.from(names).sort((a, b) => a.localeCompare(b, 'id'));
+      sel.innerHTML =
+        '<option value="">Semua Supplier</option>' +
+        sorted.map(nama => `<option value="${escapeHtml(nama)}">${escapeHtml(nama)}</option>`).join('');
+
+      if (prev && sorted.includes(prev)) {
+        sel.value = prev;
+      }
+    }
+
+    function getSisaHari(b) {
+      if (b.sisa_hari !== undefined && b.sisa_hari !== null && !Number.isNaN(Number(b.sisa_hari))) {
+        return Number(b.sisa_hari);
+      }
+      if (!b.tanggal_kedaluwarsa) return null;
+      const ed = new Date(String(b.tanggal_kedaluwarsa).slice(0, 10) + 'T00:00:00');
+      if (Number.isNaN(ed.getTime())) return null;
+      const today = new Date(new Date().toLocaleDateString('en-CA') + 'T00:00:00');
+      return Math.round((ed - today) / 86400000);
+    }
+  </script>
 
 </body>
+
 </html>

@@ -1,46 +1,36 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login - FreshTrack</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="login-body">
 
   <div class="login-card">
     <div class="login-brand">
       <div class="login-logo">FT</div>
       <h1>FreshTrack</h1>
-      <p>Sistem Manajemen Inventaris & Kedaluwarsa Buah dan Sayur</p>
+      <p>Sistem Manajemen Inventaris &amp; Kedaluwarsa Buah dan Sayur</p>
     </div>
 
-    <!-- Action diarahkan sementara ke dashboard.html untuk preview statis -->
-    <form action="dashboard.html" method="GET">
+    <form id="login-form">
       <div class="form-group">
         <label for="username">Username</label>
-        <input 
-          type="text" 
-          id="username" 
-          name="username" 
-          class="form-control" 
-          placeholder="Masukkan username Anda" 
-          required 
-          autofocus
-        >
+        <input type="text" id="username" name="username" class="form-control" placeholder="admin1 / gudang1 / kasir1"
+          required autofocus>
       </div>
 
       <div class="form-group">
         <label for="password">Password</label>
-        <input 
-          type="password" 
-          id="password" 
-          name="password" 
-          class="form-control" 
-          placeholder="Masukkan password Anda" 
-          required
-        >
+        <input type="password" id="password" name="password" class="form-control" placeholder="Masukkan password Anda"
+          required>
       </div>
+
+      <p id="login-error" style="color: #c62828; font-size: 13px; margin-bottom: 10px;"></p>
 
       <button type="submit" class="btn btn-primary btn-block">
         Login ke Sistem
@@ -52,5 +42,50 @@
     </div>
   </div>
 
+  <script src="/app.js"></script>
+  <script>
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const errorBox = document.getElementById("login-error");
+      errorBox.textContent = "";
+
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+
+      try {
+        const res = await FreshTrack.api("/api/login", {
+          method: "POST",
+          body: JSON.stringify({ username, password }),
+        });
+
+        redirectByRole(res.user?.role);
+      } catch (err) {
+        errorBox.textContent = err.message;
+      }
+    });
+
+    function redirectByRole(role) {
+      if (role === "KASIR") {
+        window.location.href = "/kasir-penjualan.html";
+      } else if (role === "GUDANG") {
+        window.location.href = "/operasional-gudang.html";
+      } else {
+        window.location.href = "/dashboard.html";
+      }
+    }
+
+    (async () => {
+      try {
+        const me = await FreshTrack.api("/api/me");
+        if (me.user?.role) {
+          redirectByRole(me.user.role);
+        }
+      } catch (_) {
+        // Belum login, biarkan di halaman login
+      }
+    })();
+  </script>
+
 </body>
+
 </html>
