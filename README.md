@@ -92,7 +92,7 @@ cd <nama-folder-proyek>
 
 ### 3. Install Dependensi Python
 
-Disarankan menggunakan *virtual environment* (`venv` atau `.venv`):
+Buka Terminal VS Code lalu jalankan perintah ini untuk menggunakan *virtual environment* dan menginstall dependensi:
 
 ```bash
 python -m venv venv
@@ -121,7 +121,7 @@ cp .env.example .env
 python app.py
 ```
 
-Buka peramban dan akses:
+Buka *browser* dan akses:
 
 ```text
 http://localhost:5000
