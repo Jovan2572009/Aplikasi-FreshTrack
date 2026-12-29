@@ -25,7 +25,7 @@ FreshTrack adalah aplikasi web berbasis **Python (Flask)** dan **Microsoft SQL S
   * **Aturan Diskon Per Batch:** Pengaturan persentase diskon dengan validasi *anti-overlap* (*no stacking*).
   * **Pemusnahan Stok:** Pencatatan barang rusak/kedaluwarsa (`sp_musnahkan_stok`).
 * **Kasir & Transaksi Penjualan (POS)**
-  * Deteksi otomatis harga **ECERAN** atau **GROSIR** berdasarkan kuantitas minimum.
+  * Deteksi otomatis harga **ECERAN** atau **GROSIR** dan diskon per batch melalui `fn_hitung_harga_efektif`.
   * *Preview* alokasi **FEFO** multi-batch secara otomatis (`fn_preview_alokasi_fefo`).
   * Mendukung pembayaran `TUNAI` (hitung kembalian otomatis), `QRIS`, `TRANSFER`, dan `DEBIT`.
   * Checkout wajib lunas melalui `sp_checkout_penjualan` dan riwayat penjualan bersifat *immutable*.
@@ -89,6 +89,8 @@ cd <nama-folder-proyek>
 1. Buka **SSMS** dan hubungkan ke instance SQL Server lokal Anda.
 2. Buka file `db_inventaris_buah_sayur.sql`.
 3. Jalankan (*Execute* / `F5`) seluruh skrip **satu kali pada database kosong**.
+
+> Jika database sudah terisi, jangan jalankan ulang seluruh skrip seed. Untuk perubahan kalkulasi harga ini, jalankan ulang definisi `fn_hitung_harga_efektif` lalu `fn_preview_alokasi_fefo` dari file SQL, sesuai urutan tersebut.
 
 ### 3. Install Dependensi Python
 

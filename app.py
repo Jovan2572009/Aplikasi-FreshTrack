@@ -487,12 +487,21 @@ def api_parcel():
         if not kode_batch_hasil or not tanggal_ed_hasil:
             return jsonify({"error": "Kode batch hasil dan tanggal ED hasil wajib diisi."}), 400
         jumlah_parcel = _to_decimal(data["jumlah_parcel"], "jumlah_parcel", "0.01", False)
+        jumlah_per_batch = {}
+        for item in bahan:
+            id_batch_bahan = int(item["id_batch_bahan"])
+            jumlah_diambil = _to_decimal(
+                item["jumlah_diambil"], "jumlah_diambil", "0.01", False
+            )
+            jumlah_per_batch[id_batch_bahan] = (
+                jumlah_per_batch.get(id_batch_bahan, Decimal("0.00")) + jumlah_diambil
+            )
         normalized_bahan = [
             {
-                "id_batch_bahan": int(b["id_batch_bahan"]),
-                "jumlah_diambil": str(_to_decimal(b["jumlah_diambil"], "jumlah_diambil", "0.01", False)),
+                "id_batch_bahan": id_batch_bahan,
+                "jumlah_diambil": str(jumlah_diambil),
             }
-            for b in bahan
+            for id_batch_bahan, jumlah_diambil in jumlah_per_batch.items()
         ]
     except (ValueError, KeyError, TypeError) as ex:
         return jsonify({"error": f"Payload perakitan parcel tidak valid: {ex}"}), 400

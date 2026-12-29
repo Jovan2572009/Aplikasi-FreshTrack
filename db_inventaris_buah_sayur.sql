@@ -345,22 +345,25 @@ RETURN (
             WHEN @kuantitas >= p.min_qty_grosir THEN p.harga_grosir
             ELSE p.harga_eceran
         END AS harga_satuan,
-        dbo.fn_get_diskon_aktif(@id_batch, @tanggal_acuan) AS persen_diskon,
+        d.persen_diskon,
         CAST(
             (CASE
                 WHEN @kuantitas >= p.min_qty_grosir THEN p.harga_grosir
                 ELSE p.harga_eceran
-            END) * (dbo.fn_get_diskon_aktif(@id_batch, @tanggal_acuan) / 100.0)
+            END) * (d.persen_diskon / 100.0)
             AS DECIMAL(12,2)
         ) AS nominal_diskon_unit,
         CAST(
             (CASE
                 WHEN @kuantitas >= p.min_qty_grosir THEN p.harga_grosir
                 ELSE p.harga_eceran
-            END) * (1.0 - (dbo.fn_get_diskon_aktif(@id_batch, @tanggal_acuan) / 100.0))
+            END) * (1.0 - (d.persen_diskon / 100.0))
             AS DECIMAL(12,2)
         ) AS harga_efektif_unit
     FROM dbo.produk AS p
+    CROSS APPLY (VALUES (
+        dbo.fn_get_diskon_aktif(@id_batch, @tanggal_acuan)
+    )) AS d(persen_diskon)
     WHERE p.id_produk = @id_produk
 );
 GO
@@ -376,18 +379,7 @@ AS
 RETURN (
     WITH ProdukInfo AS (
         SELECT
-            p.id_produk,
-            p.min_qty_grosir,
-            p.harga_eceran,
-            p.harga_grosir,
-            CASE
-                WHEN @kuantitas >= p.min_qty_grosir THEN 'GROSIR'
-                ELSE 'ECERAN'
-            END AS metode_penjualan,
-            CASE
-                WHEN @kuantitas >= p.min_qty_grosir THEN p.harga_grosir
-                ELSE p.harga_eceran
-            END AS harga_satuan
+            p.id_produk
         FROM dbo.produk AS p
         WHERE p.id_produk = @id_produk
           AND @kuantitas > 0
@@ -426,9 +418,10 @@ RETURN (
             bu.id_produk,
             bu.kode_batch,
             bu.tanggal_kedaluwarsa,
-            pi.metode_penjualan,
-            pi.harga_satuan,
-            dbo.fn_get_diskon_aktif(bu.id_batch, @tanggal_acuan) AS persen_diskon,
+            harga.metode_penjualan,
+            harga.harga_satuan,
+            harga.persen_diskon,
+            harga.nominal_diskon_unit,
             CAST(
                 CASE
                     WHEN @kuantitas <= bu.kumulatif_sebelum THEN 0
@@ -438,6 +431,9 @@ RETURN (
             ) AS qty_teralokasi
         FROM BatchUrut AS bu
         CROSS JOIN ProdukInfo AS pi
+        CROSS APPLY dbo.fn_hitung_harga_efektif(
+            pi.id_produk, bu.id_batch, @kuantitas, @tanggal_acuan
+        ) AS harga
     )
     SELECT
         a.id_batch,
@@ -447,7 +443,7 @@ RETURN (
         a.metode_penjualan,
         a.harga_satuan,
         a.persen_diskon,
-        CAST(a.harga_satuan * (a.persen_diskon / 100.0) AS DECIMAL(12,2)) AS nominal_diskon_unit,
+        a.nominal_diskon_unit,
         CAST(
             a.qty_teralokasi * a.harga_satuan * (1.0 - (a.persen_diskon / 100.0))
             AS DECIMAL(12,2)
